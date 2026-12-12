@@ -93,6 +93,14 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
       </p>
       <h1 data-speakable="title" class="text-4xl font-bold md:text-5xl">{item.title}</h1>
       {priceLine && <p class="text-lg leading-8">{priceLine}</p>}
+      {item.availability === 'available' && (
+        <a
+          href={inquireHref}
+          class="bg-primary text-primary-foreground inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center text-sm font-medium"
+        >
+          Ask for price and shipping date
+        </a>
+      )}
       {
         item.availability === 'museum' && (
           <p class="text-lg leading-8">
