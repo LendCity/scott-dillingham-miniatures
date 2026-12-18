@@ -24,7 +24,7 @@ Preconditions:
 - Doctor reports the expected loopback URL.
 - The list island has hydrated. Wait for the search placeholder `Search articles...`.
 
-- **Open list.** Go to `/blog/`. Run `vm browser goto /blog/`. Visible `h1` text is `Miniature Furniture Guides & Woodworking Journal`. The document title includes the same phrase.
+- **Open list.** Go to `/blog/`. Run `vm browser goto /blog/`. Visible `h1` text is `Miniature Furniture Guides & Woodworking Journal`. The document title is `Miniature Furniture Guides | Scott Dillingham Miniatures` (shortened for search previews; do not assert the long H1 phrase in `<title>`).
 - **HTTP view.** Run `vm get /blog/ --assert-status 200 --assert-contains "Miniature Furniture Guides" --out blog/http-list.html`. Status is 200. The body does not include `Start a Commission`.
 - **Search match.** Type `1/12`. Run `vm browser fill --role searchbox --name "Search articles" --value "1/12"`. A card titled `The Complete Guide to 1/12 Scale Miniature Furniture` remains. Unrelated titles can disappear.
 - **Search empty.** Replace the query with `volcano`. Run `vm browser fill --role searchbox --name "Search articles" --value "volcano"`. Text `No articles found.` appears, including the trailing period. There is no query interpolation in the empty copy.
@@ -36,7 +36,7 @@ Preconditions:
 
 - The search input has no `<label>`. Match placeholder `Search articles...` with `--role searchbox --name "Search articles"`.
 - Filtering is client-only. `GET /blog/` still contains every title after a search. Prove search from the snapshot or screenshot, not from the HTTP body.
-- The visible index `h1` is `Miniature Furniture Guides & Woodworking Journal`. Home still uses the section heading `From the Workshop Journal` for the blog preview; that string is not the blog index H1.
+- The visible index `h1` is `Miniature Furniture Guides & Woodworking Journal`. The document `<title>` is the shorter `Miniature Furniture Guides | Scott Dillingham Miniatures`. Home still uses the section heading `From the Workshop Journal` for the blog preview; that string is not the blog index H1.
 - `/blog/` hides the footer `Start a Commission` CTA on purpose. Absence is required, not a bug.
 - Tags are unlabeled buttons with the tag string as the name, plus `All`.
 - Bare `/blog` (no trailing slash) is 404 on local `astro dev`.
