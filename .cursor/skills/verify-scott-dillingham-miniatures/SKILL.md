@@ -92,7 +92,7 @@ Stable handles from this checkout:
 | Piece page | `/gallery/<id>/` e.g. `/gallery/tall-case-clock/`; H1 is the piece title |
 | Piece status | `Available` / `Commission only` / `Museum collection`. Available cards (`#highboy-dresser`, `#four-poster-bed`, `#shaker-d-ring-table`) also show `Price on request. Ask about deposit and lead time.` |
 | Piece lightbox | `button[data-gallery-open]` labeled `Quick view`; dialog `#gallery-lightbox`; title is `#gallery-lightbox-title` (`<p>`); close control has accessible name `Close`; `[data-gallery-price]` is unhidden only for available pieces |
-| Blog index H1 | visible `h1` `From the Workshop Journal` |
+| Blog index H1 | visible `h1` `Miniature Furniture Guides & Woodworking Journal` |
 | Blog search | `input[placeholder="Search articles..."]` (`[data-blog-search]`); empty copy `No articles found.`; restore by clearing the input, not the `All` chip |
 | Article | `/blog/<slug>/` e.g. `/blog/complete-guide-1-12-scale-miniature-furniture/`; `h1[data-speakable="title"]` |
 | Contact | `/contact/`; `h1` `Let's Create Something Extraordinary` (document title is `Commission a Piece`; that is not commissions proof); `Price on request. Ask about deposit and lead time.`; labels `Name`, `Email`, `Subject`, `Piece`, `Kind of piece`, `Your budget`, `Timing`, `Message`; submit text `Send Message` |

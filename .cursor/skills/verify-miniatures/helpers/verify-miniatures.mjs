@@ -21,7 +21,7 @@ const stateDir = process.env.VERIFY_STATE_DIR || '/tmp/verify-miniatures';
 const statePath = join(stateDir, 'state.json');
 const BRAND = 'Scott Dillingham Miniatures';
 const HOME_H1 = 'Scott Dillingham Miniatures';
-const HOME_GALLERY_CTA = "See what's available";
+const HOME_CTA = "See what's available";
 const DEFAULT_PORT = Number(process.env.VERIFY_PORT || 4321);
 const DEFAULT_CDP = Number(process.env.VERIFY_CDP_PORT || 9333);
 const CHROME =
@@ -215,9 +215,8 @@ async function httpPost(path, opts = {}) {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'user-agent': 'verify-miniatures/1.0',
-      // Contact API requires an allowed Origin; missing Origin is 403, not 400.
       origin,
+      'user-agent': 'verify-miniatures/1.0',
     },
     body: json,
   });
@@ -290,6 +289,7 @@ async function collectDoctor(state) {
   let status = 0;
   let brand = false;
   let homeH1 = false;
+  let homeCta = false;
   try {
     const res = await fetch(`${baseUrl(state)}/`, {
       headers: { 'user-agent': 'verify-miniatures/1.0' },
@@ -298,11 +298,12 @@ async function collectDoctor(state) {
     status = res.status;
     brand = html.includes(BRAND);
     homeH1 = html.includes(HOME_H1);
+    homeCta = bodyContains(html, HOME_CTA);
   } catch {
     status = 0;
   }
   const revNow = currentRev();
-  const ok = Boolean(alive && owned && status === 200 && brand && homeH1);
+  const ok = Boolean(alive && owned && status === 200 && brand && homeH1 && homeCta);
   return {
     ok,
     url: state?.url || null,
@@ -314,6 +315,7 @@ async function collectDoctor(state) {
     status,
     brand,
     homeH1,
+    homeCta,
     rev: state?.rev || null,
     revNow,
     revMatch: Boolean(state?.rev && state.rev === revNow),
@@ -709,7 +711,7 @@ async function proveHome() {
   if (!doctor.ok) fail('doctor failed', doctor);
   const homeHttp = await httpGet('/', {
     'assert-status': '200',
-    'assert-contains': HOME_H1,
+    'assert-contains': HOME_CTA,
     out: 'home/http-home.html',
   });
   await cmdBrowserStart({});
@@ -726,7 +728,7 @@ async function proveHome() {
   if (!headingHas(before, HOME_H1)) fail('home snapshot missing hero heading', before);
   await cmdBrowserClick({
     role: 'link',
-    name: HOME_GALLERY_CTA,
+    name: HOME_CTA,
     wait: 'Hepplewhite Shield Back Style Chair',
   });
   await cmdBrowserScreenshot({ path: 'home/02-gallery.png' });
@@ -742,7 +744,6 @@ async function proveHome() {
   if (!headingHas(after, 'Simon Willard Tall Case Clock Style')) {
     fail('gallery missing tall-case clock title', after);
   }
-  // trailingSlash: 'always' — bare /gallery is 404 on local astro dev
   await httpGet('/gallery/', {
     'assert-status': '200',
     'assert-contains': 'The Collection',

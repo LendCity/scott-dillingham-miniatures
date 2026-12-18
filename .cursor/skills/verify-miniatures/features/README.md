@@ -6,6 +6,7 @@ This directory is the maintained source for verifying visitor-facing behavior of
 
 - Launch with `node .cursor/skills/verify-miniatures/helpers/verify-miniatures.mjs launch`.
 - Drive only `http://127.0.0.1:<port>` from that launch. Default port is 4321.
+- This site uses `trailingSlash: 'always'`. Request `/gallery/`, `/blog/`, `/contact/`, `/workshop/`, `/commissions/`, and `/api/contact/` with the trailing slash. Bare paths 404 on local `astro dev`.
 - Set `VERIFY_STATE_DIR` and `VERIFY_PORT` when a second run must not share the instance. Astro 7 still refuses a second `astro dev` in this checkout even on another port. Cleanup first. Do not `--force`.
 - Run `doctor` and require `"ok": true`.
 - Never drive production, `workers.dev`, or an Astro process this run did not start.
