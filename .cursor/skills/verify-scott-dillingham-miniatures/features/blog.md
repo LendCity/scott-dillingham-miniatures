@@ -32,11 +32,11 @@ Preconditions:
 
 ## Gotchas
 
-- Search and tags are client state. `curl /blog/` always returns the full list. Empty-state proof needs a browser. Empty copy is exactly `No articles found.` — there is no `Clear filters` or `aria-label="Clear search"` control. Restore a failed search by clearing the box, not by clicking `All`.
+- Search and tags are client state. `curl /blog/` always returns the full list. Empty-state proof needs a browser. Cards toggle Tailwind `hidden`, so an ARIA dump or heading list can still name every article; assert `[data-blog-empty]` is unhidden with text `No articles found.` (or a screenshot of that empty copy). There is no `Clear filters` or `aria-label="Clear search"` control. Restore a failed search by clearing the box, not by clicking `All`.
 - Playwright `getByRole('button', { name: 'All' })` also matches tag chips `ball and claw feet` and `tall case clock`. Use `button[data-blog-tag=""]` or `{ name: 'All', exact: true }`.
 - The visible index `h1` is `Miniature Furniture Guides & Woodworking Journal`. The document `<title>` is shortened to `Miniature Furniture Guides | Scott Dillingham Miniatures` (layout `title="Miniature Furniture Guides"`). Home still uses the section heading `From the Workshop Journal` for the blog preview; that string is not the blog index H1.
 - Footer `Miniature Woodworking Guide` is the complete-guide article, not `/blog/` itself.
 - Article dates use `toLocaleDateString('en-US')`. Do not assert a single date string from curl vs hydrated DOM.
-- `/blog/` hides the bottom `Start a Commission` CTA (`cta.astro` `hiddenPaths`). That CTA still exists on article pages and points at `/commissions/`.
+- `/blog/` hides the bottom `Start a Commission` CTA (`cta.astro` `hiddenPaths`, which also includes `/contact/`, `/commissions/`, `/message-sent/`, `/privacy-policy/`, `/terms-of-service/`, and `/image-license/`). That CTA still exists on article pages and points at `/commissions/`.
 - `Continue Your Journey` third card is `/commissions/`, not `/contact/`.
 - Bare `/blog` (no trailing slash) is 404 on local `astro dev`.

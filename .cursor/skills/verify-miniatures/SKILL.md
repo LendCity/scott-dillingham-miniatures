@@ -66,16 +66,16 @@ Stable handles from this repo:
 | Workshop CTA | link `Explore the Workshop` → `/workshop/` |
 | Nav | links `Gallery`, `Workshop`, `About`, `Blog`, `Contact` |
 | Commission | link `Commission a Piece` → `/commissions/` |
-| Footer CTA | link `Start a Commission` → `/commissions/` (hidden on `/blog/`) |
+| Footer CTA | link `Start a Commission` → `/commissions/` (hidden on `/blog/`, `/contact/`, `/commissions/`, `/message-sent/`, `/privacy-policy/`, `/terms-of-service/`, `/image-license/`) |
 | Theme | button `aria-label="Toggle theme"` |
 | Mobile menu | button `aria-label` / `sr-only` text `Open main menu`, `[data-nav-toggle]` |
 | Logo | `img[alt="Scott Dillingham Miniatures"]` → `/` |
 | Gallery heading | `h1` `The Collection` |
-| Gallery piece | `article#tall-case-clock`; open lightbox with button `Quick view` |
+| Gallery piece | `article#tall-case-clock`; open lightbox with button `Quick view`; open proof is `#gallery-lightbox.open === true` |
 | Lightbox close | button `Close` |
-| Contact fields | textboxes `Name`, `Email`, `Message`; select `#subject` |
-| Contact submit | button `Send Message` |
-| Blog search | textbox matched by placeholder `Search articles...` |
+| Contact fields | textboxes `Name`, `Email`, `Message`, `Piece`, `Kind of piece`; selects `#subject`, `#budget` (`Your budget`), `#timeline` (`Timing`) |
+| Contact submit | button `Send Message` (no in-flight `Sending...` rename) |
+| Blog search | `type="search"` input matched by placeholder `Search articles...` (`--role searchbox --name "Search articles"`) |
 | Blog empty | text `No articles found.` |
 | Workshop heading | `h1` `The Maker's Workshop` |
 | Skip link | link `Skip to content` → `#main-content` |

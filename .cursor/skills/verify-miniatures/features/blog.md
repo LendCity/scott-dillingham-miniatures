@@ -35,7 +35,7 @@ Preconditions:
 ## Gotchas
 
 - The search input has no `<label>`. Match placeholder `Search articles...` with `--role searchbox --name "Search articles"`.
-- Filtering is client-only. `GET /blog/` still contains every title after a search. Prove search from the snapshot or screenshot, not from the HTTP body.
+- Filtering is client-only. `GET /blog/` still contains every title after a search. Cards toggle Tailwind `hidden`; `vm browser snapshot` headings still list them. Prove empty with a screenshot or `vm browser eval document.querySelector('[data-blog-empty]')?.classList.contains('hidden') === false` (and visible card count 0), not from snapshot headings or the HTTP body.
 - The visible index `h1` is `Miniature Furniture Guides & Woodworking Journal`. The document `<title>` uses the shortened `Miniature Furniture Guides` layout title (with the brand suffix). Home still uses the section heading `From the Workshop Journal` for the blog preview; that string is not the blog index H1.
 - `/blog/` hides the footer `Start a Commission` CTA on purpose. Absence is required, not a bug.
 - Tags are unlabeled buttons with the tag string as the name, plus `All`.
