@@ -95,7 +95,7 @@ Stable handles from this checkout:
 | Blog index H1 | visible `h1` `Miniature Furniture Guides & Woodworking Journal` (document `<title>` shortens to Miniature Furniture Guides plus the brand suffix) |
 | Blog search | `input[placeholder="Search articles..."]` (`[data-blog-search]`); empty copy `No articles found.`; restore by clearing the input, not the `All` chip |
 | Article | `/blog/<slug>/` e.g. `/blog/complete-guide-1-12-scale-miniature-furniture/`; `h1[data-speakable="title"]` |
-| Contact | `/contact/`; `h1` `Let's Create Something Extraordinary` (document title contains `Commission a Piece`; that is not commissions proof); `Price on request. Ask about deposit and lead time.`; labels `Name`, `Email`, `Subject`, `Piece`, `Kind of piece`, `Your budget`, `Timing`, `Message`; submit text `Send Message` |
+| Contact | `/contact/`; `h1` `Let's Create Something Extraordinary` (document title contains `Commission a Piece`; that is not commissions proof); `Price on request. Ask about deposit and lead time.`; labels `Name`, `Email`, `Subject`, `Piece`, `Kind of piece`, `Your budget`, `Timing`, `Message`; submit text `Send Message` (no in-flight `Sending...` rename); footer `Start a Commission` is hidden here |
 | Contact success | `/message-sent/`; `h1` `Message sent`; copy `Your note reached the studio.`; links `See the gallery` → `/gallery/` and `Commission a piece` → `/commissions/` |
 | Commissions | `/commissions/`; `h1` `Commission a piece` (`data-speakable="title"`); form heading `Tell me about the piece`; hidden `subject=commission`; no Subject select; FAQ under `Commission Questions` (first `faq-item` open) |
 | Visit | `/visit/`; `h1` `See the work in person`; `KSB Miniatures Collection`; `Shows` |
