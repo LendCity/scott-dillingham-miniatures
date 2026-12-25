@@ -127,7 +127,7 @@ Take photographs of each project at different stages. Note what worked and what 
 
 ### Study Other Makers' Work
 
-Visit miniature shows, follow miniaturists online, and study the pieces in my [gallery](/gallery/). Pay attention to proportions, finish quality, and construction details. Training your eye is just as important as training your hands.
+Visit miniature shows, follow miniaturists online, and study the finished pieces. In my [Shaker D-ring table](/gallery/shaker-d-ring-table/), look at how the legs taper and how the rounded ends relate to the length of the top. Those proportions are worth studying before you draw your own small table.
 
 ## Where to Go From Here
 

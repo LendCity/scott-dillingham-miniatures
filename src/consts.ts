@@ -156,14 +156,15 @@ export const GALLERY_STATUS: Record<
   },
   museum: {
     label: 'Museum collection',
-    cta: 'Inquire',
-    subject: 'collection',
+    cta: 'Commission a similar piece',
+    subject: 'commission',
   },
 };
 
 export type GalleryItem = {
   id: string;
   title: string;
+  seoTitle: string;
   alt: string;
   description: string;
   images: string[];
@@ -197,12 +198,14 @@ export function galleryContactHref(
   availability: GalleryAvailability,
   pieceId?: string,
 ): string {
+  const { subject } = GALLERY_STATUS[availability];
   const params = new URLSearchParams();
   if (pieceId) params.set('piece', pieceId);
-  if (availability === 'commission') {
-    return `/commissions/${params.toString() ? `?${params.toString()}` : ''}`;
+  if (subject === 'commission') {
+    const query = params.toString();
+    return query ? `/commissions/?${query}` : '/commissions/';
   }
-  params.set('subject', GALLERY_STATUS[availability].subject);
+  params.set('subject', subject);
   return `/contact/?${params.toString()}`;
 }
 
@@ -219,9 +222,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'tall-case-clock',
     title: 'Simon Willard Tall Case Clock Style',
+    seoTitle: '1:12 Simon Willard-Style Tall Case Clock',
     alt: '1/12 scale Simon Willard style tall-case clock in Honduras mahogany with arched hood, pierced fretwork, brass finials, and Roman-numeral dial by Scott Dillingham',
     description:
-      'This exquisite 1/12 scale miniature Simon Willard Tall Case Clock (also known as a grandfather clock) faithfully captures the timeless elegance of the original late 18th-century Federal/Roxbury style pieces crafted by the renowned American clockmaker Simon Willard. Handmade from rich Honduras mahogany, it features a warm, deep reddish-brown finish that beautifully highlights the wood\'s natural grain and luster. The tall, slender case rises gracefully from a simple squared base with subtle bracket feet, flowing into a long, narrow trunk accented by delicate cross-band inlay. The hood is crowned with a gently arched pediment, an ornate pierced fretwork crest, and three gleaming brass finials for that classic period flourish. At the heart of the design is the arched dial with crisp black Roman numerals, elegant spade hands, and a finely rendered lunar calendar dial tracking the moon\'s cycle—every detail meticulously reproduced for historical accuracy. This is a true collector\'s gem that blends masterful miniature craftsmanship with authentic period charm. This particular piece resides in the <a href="https://www.ksbminiaturescollection.com/" target="_blank" rel="noopener noreferrer">KSB Miniatures Collection</a> (a premier museum of fine miniatures in Maysville, Kentucky), where it is proudly displayed among other exceptional works. It is not for sale. Similar tall-case clocks are offered by commission.',
+      'Scott Dillingham made this 1:12 scale Simon Willard-style tall case clock in Honduras mahogany. The case has cross-band inlay, bracket feet, an arched hood with pierced fretwork, and three brass finials. The Roman-numeral dial includes moon-phase markings. This piece is in the KSB Miniatures Collection in Maysville, Kentucky.',
     images: ['/images/gallery/tall-case-clock.webp'],
     category: 'Clocks',
     wood: 'Honduras Mahogany',
@@ -232,9 +236,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'highboy-dresser',
     title: 'Queen Anne Style Highboy',
+    seoTitle: '1:12 Queen Anne Highboy',
     alt: '1/12 scale Queen Anne highboy in black walnut with bonnet top, carved fan, brass pulls, and cabriole legs by Scott Dillingham',
     description:
-      "This 1/12 scale miniature Queen Anne style highboy (tall chest of drawers) is meticulously crafted from rich black walnut, showcasing warm, deep tones and beautiful grain. It features a classic bonnet top with graceful arched pediment and split scrolling crest, adding elegant height and period charm. The upper section has multiple graduated drawers with brass pulls, while the lower section includes a deep open drawer and additional drawers accented by a carved fan/shell motif on the central lower panel. Supported by graceful cabriole legs ending in detailed claw-and-ball feet, the piece exhibits precise dovetailed drawer construction for authenticity. The overall design captures the refined proportions and sophisticated curves of 18th-century American Queen Anne furniture, making it a stunning dollhouse collector's item.",
+      'This 1:12 scale Queen Anne-style highboy is made from black walnut. The bonnet has a split scrolling crest, and the graduated drawers have dovetailed construction and brass pulls. Look for the carved fan on the lower case and the cabriole legs with ball-and-claw feet.',
     images: ['/images/gallery/highboy-dresser.webp'],
     category: 'Dressers & Cabinets',
     wood: 'Black Walnut',
@@ -245,9 +250,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'four-poster-bed',
     title: 'Shaker Style Pencil Post Bed',
+    seoTitle: '1:12 Shaker Pencil-Post Bed',
     alt: '1/12 scale Shaker pencil-post bed in cherry with tapered posts, canopy frame, and circular-cutout headboard by Scott Dillingham',
     description:
-      "This 1/12 scale miniature Shaker style pencil post bed is handcrafted from warm cherry wood, embodying the simple, functional elegance of classic Shaker design. It features four slender, octagonal posts that gently taper toward the bottom, rising to support a clean canopy frame with precise mortise-and-tenon joinery for authentic strength and detail. The headboard is unadorned with a graceful, gently curved shape and a signature circular cutout, while the overall open, rectangular structure highlights the wood's natural grain and smooth finish against a neutral backdrop. A timeless, minimalist piece perfect for a period miniature bedroom, capturing Shaker restraint and craftsmanship in exquisite small scale.",
+      'This 1:12 scale Shaker pencil-post bed is made from cherry. Four tapered octagonal posts support the canopy frame with mortise-and-tenon joints. The headboard has a curved top and a circular cutout.',
     images: ['/images/gallery/four-poster-bed.webp'],
     category: 'Beds',
     wood: 'Cherry',
@@ -258,9 +264,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'maloof-rocking-chair',
     title: 'Sam Maloof Style Rocking Chair',
+    seoTitle: '1:12 Maloof-Style Rocking Chair',
     alt: '1/12 scale Sam Maloof style rocking chair in Brazilian rosewood with sculpted arms, spindle back, and long rockers by Scott Dillingham',
     description:
-      'This exquisite 1/12 scale miniature rocking chair is my handcrafted tribute to the timeless style pioneered by Sam Maloof—a design renowned for its elegant, organic curves, sculptural form, and masterful blend of comfort and artistry. Inspired by the flowing, hand-shaped lines of iconic mid-century rockers from the Studio Craft movement, this piece captures that signature sense of movement and warmth: sensuous contours that invite relaxation, subtle sculpting that feels alive to the touch, and an honest simplicity that honors traditional woodworking without unnecessary ornament. I built this one-of-a-kind miniature using Brazilian Rosewood, finished with a rich oil that deepens the wood\'s warm tones and reveals its natural grain. It was constructed exactly as the full-size originals would be—using traditional joinery techniques for lasting strength and authenticity, scaled down precisely to maintain the same proportional balance and rocking dynamics in miniature form. Give it a gentle push, and it rocks smoothly for a full 27 seconds—proof of the careful engineering and proportion poured into every detail. As a unique, personal interpretation rather than a direct copy, this chair stands as a singular homage to enduring craftsmanship. A true collector\'s gem in miniature form, handmade one at a time in my workshop. This particular piece resides in the <a href="https://www.ksbminiaturescollection.com/" target="_blank" rel="noopener noreferrer">KSB Miniatures Collection</a> (a premier museum of fine miniatures in Maysville, Kentucky), where it is proudly displayed among other exceptional works. It is not for sale. Similar rocking chairs are offered by commission.',
+      'This 1:12 scale rocking chair is Scott Dillingham’s interpretation of a Sam Maloof design. Scott shaped the arms and long rockers from Brazilian rosewood and used an oil finish. The chair rocks in miniature. This piece is in the KSB Miniatures Collection in Maysville, Kentucky.',
     images: ['/images/gallery/maloof-rocking-chair.webp'],
     category: 'Chairs',
     wood: 'Brazilian Rosewood',
@@ -271,9 +278,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hepplewhite-shield-back-chair',
     title: 'Hepplewhite Shield Back Style Chair',
+    seoTitle: '1:12 Hepplewhite Shield-Back Chair',
     alt: '1/12 scale Hepplewhite shield-back chair in mahogany with carved splat and gray-green upholstered seat by Scott Dillingham',
     description:
-      'This exquisite 1/12 scale miniature Hepplewhite shield back chair (often called a "Hap White" style in miniature circles) is a handcrafted tribute to the graceful late 18th-century Hepplewhite dining chairs that defined Federal-era elegance. Made entirely from rich mahogany, it features a warm, deep finish that accentuates the wood\'s natural luster and fine grain. The highlight is the hand-carved shield back—a classic pierced splat with flowing, interlaced ribs and delicate central motifs, meticulously sculpted by hand for intricate detail, lightness, and that signature airy sophistication. Every joint uses traditional mortise and tenon construction for superior strength and authentic period authenticity in this tiny scale. The seat is upholstered in a soft, textured fabric (a subtle grayish-blue/green tone), providing beautiful contrast and comfort against the polished mahogany frame. The legs are elegant square-tapered forms, perfectly proportioned to capture Hepplewhite\'s refined simplicity and balance. This chair is a testament to masterful miniature woodworking: precise hand carving, flawless joinery, and historical accuracy that makes it feel like a genuine antique reduced to dollhouse perfection. This particular piece resides in the <a href="https://www.ksbminiaturescollection.com/" target="_blank" rel="noopener noreferrer">KSB Miniatures Collection</a> (a premier museum of fine miniatures in Maysville, Kentucky), where it is proudly displayed among other exceptional works. It is not for sale. Similar shield-back chairs are offered by commission.',
+      'This 1:12 scale Hepplewhite-style chair is made from mahogany with a hand-carved pierced splat in the shield-shaped back. The chair has mortise-and-tenon joints, tapered legs, and a gray-green upholstered seat. This piece is in the KSB Miniatures Collection in Maysville, Kentucky.',
     images: ['/images/gallery/hepplewhite-shield-back-chair.webp'],
     category: 'Chairs',
     wood: 'Mahogany',
@@ -284,9 +292,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'moser-continuous-arm-chair',
     title: 'Thomas Moser Continuous Arm Style Chair',
+    seoTitle: '1:12 Moser-Style Continuous Arm Chair',
     alt: '1/12 scale Thomas Moser continuous-arm chair in ash and cherry with spindle back and splayed legs by Scott Dillingham',
     description:
-      "This exquisite 1/12 scale miniature Thomas Moser Continuous Arm style chair is a handcrafted homage to the iconic design by Thos. Moser—a modern evolution of the classic Windsor style, celebrated for its sweeping, fluid lines, simplicity, and exceptional comfort. Made with a beautiful combination of ash and cherry, it features an oil finish that enhances the natural warmth, grain, and subtle contrast between the woods. The signature continuous arm flows seamlessly in one graceful arc, hand-shaped for that distinctive, ergonomic sweep. Every joint is executed with traditional mortise and tenon construction, ensuring strength, precision, and authentic craftsmanship in miniature form. The spindled back and splayed legs capture the chair's lightweight yet sturdy character, while the contoured seat adds to its timeless appeal—distilling generations of woodworking know-how into a compact, collector-worthy piece. This is a true testament to masterful miniature artistry: clean lines, flawless joinery, and balanced proportion that echoes the original's enduring elegance. Handmade one at a time in my workshop.",
+      'This 1:12 scale continuous-arm chair is a Thomas Moser-style interpretation of the Windsor chair, built from ash and cherry with an oil finish. A hand-shaped arm sweeps around the spindle back above a contoured seat and splayed legs. The chair uses mortise-and-tenon joinery.',
     images: ['/images/gallery/moser-continuous-arm-chair.webp'],
     category: 'Chairs',
     wood: 'Ash & Cherry',
@@ -297,9 +306,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'shaker-d-ring-table',
     title: 'Shaker Style D-Ring Table',
+    seoTitle: '1:12 Shaker D-Ring Table',
     alt: '1/12 scale Shaker D-ring extension dining table in cherry with rounded ends and tapered legs by Scott Dillingham',
     description:
-      "This exquisite 1/12 scale miniature Shaker-style D-ring table (a classic extension dining table with rounded D-shaped ends) is a handcrafted celebration of Shaker simplicity, functionality, and timeless proportion—perfectly suited for a miniature dining room or parlor setting. Built primarily from rich cherry wood, it features a warm, deep oil finish that enhances the natural grain and brings out the subtle reddish tones characteristic of the species. The distinctive D-shaped top includes two removable extension leaves that slide in and out for flexible sizing, allowing the table to collapse neatly into a compact four-seater when the leaves are stored—transforming it effortlessly for everyday use or larger gatherings. The leaves attach and extend via precisely crafted maple sliding dovetail mechanisms, enabling smooth, secure operation in miniature scale without any visible hardware or complexity. This traditional joinery method ensures durability and authentic Shaker craftsmanship: clean lines, honest construction, and no unnecessary ornamentation. The table stands on elegant, tapered legs that maintain perfect balance in any configuration—capturing the essence of Shaker design where form follows function with graceful restraint. A true collector's gem that blends masterful woodworking detail, practical ingenuity, and historical accuracy in tiny form. Handmade one at a time in my workshop, it's ready to enhance any discerning miniature collection.",
+      'This 1:12 scale Shaker D-ring dining table is made from cherry with an oil finish. Two removable extension leaves let it change from a compact four-seater to a longer table. Maple sliding dovetails guide the leaves without visible hardware.',
     images: ['/images/gallery/shaker-d-ring-table.webp'],
     category: 'Tables',
     wood: 'Cherry',
@@ -339,7 +349,7 @@ export const FAQ_DATA = [
   {
     question: 'How should I care for and display my miniature furniture?',
     answer:
-      'Miniature furniture should be kept out of direct sunlight to prevent fading. Display cases with UV-protective glass are ideal. Handle pieces by their base or sturdiest parts, and keep them in a climate-controlled environment. Each piece is finished with museum-quality lacquer or French polish for lasting protection. For detailed display and care tips, read our <a href="/blog/displaying-protecting-miniature-furniture-collection/">complete display guide</a>.',
+      'Miniature furniture should be kept out of direct sunlight to prevent fading. Display cases with UV-protective glass are ideal. Handle pieces by their base or sturdiest parts, and keep them in a climate-controlled environment. The finish varies by piece. Ask the studio about caring for the finish on a specific piece. For detailed display and care tips, read our <a href="/blog/displaying-protecting-miniature-furniture-collection/">complete display guide</a>.',
   },
   {
     question: 'Do you ship internationally?',

@@ -35,8 +35,8 @@ const faqSchema = getCommissionFaq();
 ---
 
 <DefaultLayout
-  title="How a Commission Works"
-  description="How a 1/12 scale commission proceeds, from the first note through insured delivery. Tell me the piece, your timing, and your budget."
+  title="1:12 Miniature Furniture Commissions"
+  description="Request custom 1:12 scale hardwood miniature furniture from Scott Dillingham. See the commission process, quote details and insured shipping."
   breadcrumbName="Commissions"
   speakableSections={[
     { cssSelector: "[data-speakable='title']" },
@@ -51,11 +51,11 @@ const faqSchema = getCommissionFaq();
   <section class="hero-padding-margin container grid grid-cols-1 justify-between gap-10 md:grid-cols-2 lg:gap-10.5">
     <div class="space-y-8">
       <div class="space-y-4">
-        <h1 data-speakable="title" class="text-4xl font-bold md:text-5xl md:leading-14">Commission a piece</h1>
+        <h1 data-speakable="title" class="text-4xl font-bold md:text-5xl md:leading-14">Custom 1:12 scale miniature furniture</h1>
         <p data-speakable="description" class="text-xl leading-8">
-          A piece takes from 40 hours to more than 200, depending on the carving
-          and the number of drawers. Museum-held works are not for sale. Similar
-          pieces, and new designs, are built to commission.
+          Commission a handcrafted hardwood miniature from Scott Dillingham. I make period
+          reproductions, family-heirloom replicas and original designs at 1:12 scale.
+          I also take requests for pieces similar to my work in the KSB Miniatures Collection.
         </p>
       </div>
       <ol class="space-y-5">
@@ -88,8 +88,11 @@ const faqSchema = getCommissionFaq();
     </div>
     <div class="bg-card text-card-foreground rounded-3xl border py-8">
       <div class="space-y-3 px-8">
-        <h2 class="text-3xl font-bold">Tell me about the piece</h2>
-        <p class="text-xl">I read every note and reply from the studio.</p>
+        <h2 class="text-3xl font-bold">Request a quote</h2>
+        <p class="text-lg leading-8">Describe the piece, period or reference, your timing, and the dimensions or budget you have in mind.</p>
+        <p class="text-sm leading-6">
+          For finished pieces, see <a href="/gallery/#available" class="text-primary font-medium underline underline-offset-2">what’s available now</a>.
+        </p>
       </div>
       <div class="px-8 pt-6">
         <InquiryForm lockedSubject="commission" showPieceType={true} />

@@ -38,8 +38,11 @@ Other env names (see `.env.example`; names and purpose only, never values):
 
 - `RESEND_SEGMENT_ID`: Worker secret read by `src/pages/api/subscribe.ts`; the Resend segment that new-pieces list signups join.
 - `RESEND_AUDIENCE_ID`: optional Worker secret read by `src/pages/api/subscribe.ts`; legacy Resend audience ID for the same list, used only when `RESEND_SEGMENT_ID` is unset.
-- `PUBLIC_CF_BEACON_TOKEN`: build-time public token for the Cloudflare Web Analytics beacon in `src/components/BaseHead.astro`.
 - `PUBLIC_LIST_SIGNUP`: build-time switch (`true`) that shows the signup block in `src/components/sections/list-signup.astro` and enables `/api/subscribe/`.
+
+Cloudflare Web Analytics injects its page-view beacon through the production zone setting. After a deployment, check that the homepage loads one beacon and that the dashboard still receives visits.
+
+In Cloudflare Workers Observability logs, filter for `event = inquiry_accepted` and count distinct `receipt` values to measure accepted inquiries. Break down counts by `page`, `source`, `referrerPage`, `piece`, or `intent`. `source` is an allowlisted campaign source or the immediate referrer category. `referrerPage` is the canonical path for a recognized page on this site, including individual guides and gallery pieces. Native submissions may show `unknown` for source.
 
 ## DNS
 

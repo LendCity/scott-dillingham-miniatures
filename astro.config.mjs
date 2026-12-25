@@ -54,16 +54,16 @@ const PIECE_IMAGES = Object.fromEntries(
 /** Core pages: last real content change, not every deploy.
  * @type {Record<string, string>} */
 const PAGE_LASTMOD = {
-  '/': '2026-11-03',
-  '/gallery': '2026-10-01',
+  '/': '2026-12-25',
+  '/gallery': '2026-12-25',
   '/workshop': '2026-09-07',
   '/about': '2026-11-03',
   '/blog': LATEST_BLOG_LASTMOD,
-  '/contact': '2026-10-01',
-  '/commissions': '2026-11-18',
+  '/contact': '2026-12-25',
+  '/commissions': '2026-12-25',
   '/visit': '2026-10-01',
   '/image-license': '2026-08-31',
-  '/privacy-policy': '2025-01-14',
+  '/privacy-policy': '2026-12-25',
   '/terms-of-service': '2025-01-14',
 };
 
@@ -141,6 +141,9 @@ export default defineConfig({
   },
 
   vite: {
+    define: {
+      __INQUIRY_BLOG_PATHS__: JSON.stringify(Object.keys(BLOG_LASTMOD).map((path) => `${path}/`)),
+    },
     plugins: [tailwindcss()],
     build: {
       rollupOptions: {

@@ -91,6 +91,8 @@ To give you a sense of what is achievable at this scale, here are the approximat
 
 Each of these pieces, when crafted with care, contains the same structural elements as its full-size inspiration. The drawers in a miniature Chippendale desk slide on runners. The doors on a miniature armoire swing on tiny brass hinges. The legs on a Queen Anne chair have the same cabriole curve. The difference is that all of this happens in the palm of your hand.
 
+Look at the dovetailed drawers on my [black walnut Queen Anne highboy](/gallery/highboy-dresser/) or the removable leaves on my [cherry Shaker D-ring table](/gallery/shaker-d-ring-table/). For a piece sized for a particular room box or based on a family heirloom, see [how to commission a 1:12 miniature](/commissions/).
+
 ## Getting Started With 1/12 Scale
 
 If this guide has sparked your interest in working at 1/12 scale, I would encourage you to start by studying real furniture. Visit antique shops, study museum collections online, and pay attention to the proportions and construction details of the pieces that catch your eye. Understanding full-size furniture is the foundation of creating convincing miniatures.

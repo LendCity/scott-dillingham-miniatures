@@ -1,8 +1,8 @@
 ---
 import FaqList from '@/components/elements/faq-list.astro';
+import ResponsiveImage from '@/components/elements/responsive-image.astro';
 import ListSignup from '@/components/sections/list-signup.astro';
 import {
-  GALLERY_IMAGE_SIZES,
   GALLERY_ITEMS,
   GALLERY_STATUS,
   piecePath,
@@ -52,6 +52,10 @@ const blogFaqs = BLOG_FAQ[postId] ?? [];
 const postUrl = `${siteUrl}/blog/${postId}/`;
 const encodedUrl = encodeURIComponent(postUrl);
 const encodedTitle = encodeURIComponent(title);
+const pinterestUrl = new URL(postUrl);
+pinterestUrl.searchParams.set('utm_source', 'pinterest');
+pinterestUrl.searchParams.set('utm_medium', 'social');
+pinterestUrl.searchParams.set('utm_campaign', 'workshop-journal');
 const dateIso = pubDate instanceof Date ? pubDate.toISOString() : String(pubDate);
 const dateLabel = new Date(dateIso).toLocaleDateString('en-US', {
   year: 'numeric',
@@ -146,11 +150,12 @@ const serviceCtas = [
     coverImage && (
       <>
         <div class="relative h-[320px] overflow-hidden rounded-3xl md:h-[400px] lg:h-[600px]">
-          <img
+          <ResponsiveImage
             src={coverImage}
             alt={coverAlt}
             width={980}
             height={560}
+            loading="eager"
             fetchpriority="high"
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 768px, 980px"
             class="size-full object-cover"
@@ -166,7 +171,7 @@ const serviceCtas = [
     <div class="flex items-center gap-3">
       <span class="text-muted-foreground text-sm">Share:</span>
       <a
-        href={`https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedTitle}`}
+        href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(pinterestUrl.href)}&description=${encodedTitle}`}
         target="_blank"
         rel="noopener noreferrer"
         class="text-muted-foreground hover:text-foreground inline-flex size-8 items-center justify-center rounded-full border transition-colors"
@@ -253,16 +258,12 @@ const serviceCtas = [
     <h2 class="mb-6 text-2xl md:text-3xl">See what's available</h2>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {
-        availablePieces.map((item) => {
-          const imageSize = GALLERY_IMAGE_SIZES[item.images[0]] ?? { width: 800, height: 600 };
-          return (
+        availablePieces.map((item) => (
             <a href={piecePath(item.id)} class="group block space-y-3">
-              <img
+              <ResponsiveImage
                 src={item.images[0]}
                 alt={item.alt}
-                width={imageSize.width}
-                height={imageSize.height}
-                loading="lazy"
+                sizes="(max-width: 639px) calc(100vw - 32px), min(33vw, 380px)"
                 class="aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <span class="block font-medium group-hover:underline">{item.title}</span>
@@ -270,8 +271,7 @@ const serviceCtas = [
                 {item.wood} · {GALLERY_STATUS[item.availability].label}
               </span>
             </a>
-          );
-        })
+        ))
       }
     </div>
   </section>
@@ -349,3 +349,55 @@ const serviceCtas = [
     )
   }
 </article>
+
+<script>
+  const printScaleReference = document.querySelector<HTMLButtonElement>('[data-print-scale-reference]');
+
+  if (printScaleReference) {
+    printScaleReference.hidden = false;
+    printScaleReference.addEventListener('click', () => {
+      document.body.dataset.printScaleChart = '';
+      window.print();
+    });
+    window.addEventListener('afterprint', () => {
+      delete document.body.dataset.printScaleChart;
+    });
+  }
+</script>
+
+<style is:global>
+  @media print {
+    body[data-print-scale-chart] {
+      display: block;
+      height: auto;
+      background: white;
+      color: black;
+    }
+
+    body[data-print-scale-chart] :not(#dollhouse-scale-reference, #dollhouse-scale-reference *, :has(#dollhouse-scale-reference)) {
+      display: none !important;
+    }
+
+    body[data-print-scale-chart] main,
+    body[data-print-scale-chart] article,
+    body[data-print-scale-chart] #dollhouse-scale-reference {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    body[data-print-scale-chart] #dollhouse-scale-reference {
+      overflow: visible;
+      break-inside: avoid;
+      border: 0;
+      background: white;
+      color: black;
+    }
+
+    body[data-print-scale-chart] #dollhouse-scale-reference table {
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+  }
+</style>

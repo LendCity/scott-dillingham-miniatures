@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 
+import ResponsiveImage from '@/components/elements/responsive-image.astro';
 import ListSignup from '@/components/sections/list-signup.astro';
 import {
   GALLERY_IMAGE_SIZES,
@@ -48,6 +49,7 @@ const specs = [
   ['Wood', item.wood],
   ['Scale', item.scale],
   ['Category', item.category],
+  ['Availability', status.label],
   ...(item.dimensions ? [['Dimensions', item.dimensions]] : []),
   ...(item.hours ? [['Hours', item.hours]] : []),
 ];
@@ -63,7 +65,7 @@ const artworkSchema = {
 const priceLine =
   item.priceLabel ||
   (item.availability === 'available'
-    ? 'Price on request. Ask about deposit and lead time.'
+    ? 'Price on request. Ask about the piece and insured shipping.'
     : '');
 
 const primaryImage = item.images[0];
@@ -71,7 +73,7 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
 ---
 
 <DefaultLayout
-  title={item.title}
+  title={item.seoTitle}
   description={metaDescription}
   image={primaryImage}
   imageWidth={primaryImageSize?.width}
@@ -92,14 +94,13 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
         {status.label}
       </p>
       <h1 data-speakable="title" class="text-4xl font-bold md:text-5xl">{item.title}</h1>
+      <p class="text-muted-foreground text-lg">
+        {item.scale} scale · {item.wood} · Made by
+        <a href="/about/" class="text-primary font-medium underline underline-offset-2">Scott Dillingham</a>
+      </p>
       {priceLine && <p class="text-lg leading-8">{priceLine}</p>}
-      {item.availability === 'available' && (
-        <a
-          href={inquireHref}
-          class="bg-primary text-primary-foreground inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center text-sm font-medium"
-        >
-          Ask for price and shipping date
-        </a>
+      {item.availability === 'available' && !item.dimensions && (
+        <p class="text-muted-foreground leading-7">Ask for the exact measurements if the piece needs to fit a particular room or display.</p>
       )}
       {
         item.availability === 'museum' && (
@@ -114,26 +115,36 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
           <p class="text-lg leading-8">This design is offered by commission.</p>
         )
       }
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href={inquireHref}
+          class="bg-primary text-primary-foreground inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center text-sm font-medium"
+        >
+          {item.availability === 'available' ? 'Ask for price and shipping date' : status.cta}
+        </a>
+        {item.availability === 'museum' && (
+          <a href="/visit/" class="text-primary text-sm font-medium underline underline-offset-2">Where to see this piece</a>
+        )}
+      </div>
     </header>
 
     <div class="space-y-4">
       {
-        item.images.map((src, index) => {
-          // Real pixel size so portrait photos keep their shape and are not upscaled.
-          const size = GALLERY_IMAGE_SIZES[src] ?? { width: 800, height: 600 };
-          return (
-            <img
-              src={src}
+        item.images.map((src, index) => (
+          <figure class="space-y-2">
+            <ResponsiveImage
+              {src}
               alt={index === 0 ? item.alt : `${item.alt} (${index + 1})`}
-              width={size.width}
-              height={size.height}
+              sizes="(max-width: 768px) calc(100vw - 32px), 736px"
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchpriority={index === 0 ? 'high' : undefined}
-              decoding="async"
               class="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-2xl"
             />
-          );
-        })
+            {index === 0 && (
+              <figcaption class="text-muted-foreground text-center text-sm">{item.title} in {item.wood.toLowerCase()}, shown at {item.scale} scale.</figcaption>
+            )}
+          </figure>
+        ))
       }
     </div>
 
@@ -150,11 +161,14 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
       }
     </dl>
 
-    <div
-      data-speakable="description"
-      class="text-muted-foreground [&_a]:text-primary leading-8 [&_a]:underline [&_a]:underline-offset-2"
-      set:html={item.description}
-    />
+    <section aria-labelledby="build-details" class="space-y-3">
+      <h2 id="build-details" class="text-2xl font-semibold">Build details</h2>
+      <p
+        data-speakable="description"
+        class="text-muted-foreground [&_a]:text-primary leading-8 [&_a]:underline [&_a]:underline-offset-2"
+        set:html={item.description}
+      />
+    </section>
 
     <div class="flex flex-wrap items-center gap-4">
       <a

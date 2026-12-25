@@ -2,6 +2,7 @@
 title: "The Art of the Miniature Highboy: A Maker's Guide"
 description: "Complete maker's guide to building a miniature highboy at 1/12 scale. Learn leg turning, drawer construction, and broken pediment techniques step by step."
 pubDate: "2025-08-18"
+updatedDate: "2026-12-25"
 image: "/images/blog/miniature-highboy-guide.webp"
 authorName: "Scott Dillingham"
 authorImage: "/avatar/avatar1.png"
@@ -13,6 +14,15 @@ imageAlt: "Bow-front mahogany chest of drawers with brass pulls, gilt mounts, an
 The highboy stands as one of the most ambitious and visually commanding forms in American furniture. A tall chest of drawers raised on a graceful base with cabriole legs, the highboy combines case construction, leg shaping, drawer building, and decorative carving into a single demanding project. Building one at 1/12 scale is a rite of passage for serious miniature furniture makers. It tests virtually every skill in your repertoire.
 
 In this guide, I want to break down the anatomy of the miniature highboy, walk through the major construction challenges, and share the approaches I have developed through building these pieces over many years. This is not a step-by-step set of plans, but rather a maker's perspective on how to think about and approach this extraordinary furniture form.
+
+## A finished example in black walnut
+
+My [1:12 Queen Anne-style highboy](/gallery/highboy-dresser/) shows three details that carry the character of the full-size form into miniature. The split scrolling crest shapes the bonnet top. Small brass pulls mark the stack of graduated drawers, which are built with dovetails. The carved fan and ball-and-claw feet draw the eye to the lower case. You can follow the same three areas in the photo while reading about the separate construction steps below.
+
+<figure class="max-w-md">
+  <img src="/images/gallery/highboy-dresser.webp" width="487" height="722" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" alt="Finished black walnut miniature highboy with a split scroll bonnet, brass pulls, and a carved lower case">
+  <figcaption>The finished Queen Anne-style highboy by Scott Dillingham. The gallery page has availability and inquiry details.</figcaption>
+</figure>
 
 ## Historical Context
 
@@ -100,4 +110,4 @@ Another common issue is the leg-to-case transition. The legs need to flow natura
 
 Building a miniature highboy is a significant undertaking. Plan on many hours of focused work spread over weeks. But the result, a piece that captures the grandeur and craftsmanship of one of the finest furniture forms ever designed, is deeply satisfying. It is the kind of piece that anchors a collection and demonstrates genuine mastery of the craft.
 
-If you would like to see highboys and other case pieces I have built, visit my [gallery](/gallery/). For questions about techniques or commissions, please reach out through my [contact page](/contact/).
+See my [finished 1:12 Queen Anne highboy](/gallery/highboy-dresser/) for an example in black walnut with a split scrolling crest and dovetailed drawers. To adapt a different bonnet top, leg profile, or drawer arrangement, [ask about a custom highboy](/commissions/?piece=highboy-dresser).

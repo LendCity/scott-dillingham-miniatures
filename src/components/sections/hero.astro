@@ -8,6 +8,7 @@ import { GALLERY_ITEMS } from '@/consts';
 const availableCount = GALLERY_ITEMS.filter(
   (item) => item.availability === 'available',
 ).length;
+const availableHref = '/gallery/#available';
 const availableLabel =
   availableCount === 1 ? '1 piece available' : `${availableCount} pieces available`;
 ---
@@ -47,13 +48,13 @@ const availableLabel =
         KSB Miniatures Collection, Maysville, Kentucky
       </a>
       .{' '}
-      <a class="underline underline-offset-2" href="/gallery/">{availableLabel}</a>
+      <a class="underline underline-offset-2" href={availableHref}>{availableLabel}</a>
       .{' '}
       <a class="underline underline-offset-2" href="/commissions/">Commissions are open</a>.
     </p>
 
     <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
-      <CtaLink href="/gallery/" label="See what's available" />
+      <CtaLink href={availableHref} label="See what's available" />
 
       <a
         href="/commissions/"

@@ -138,7 +138,7 @@ Part of creating convincing miniature furniture is using wood species that are h
 - **Arts and Crafts**: Quarter-sawn oak (difficult at miniature scale; cherry stained dark is a common substitute)
 - **Mid-Century Modern**: Walnut, teak (select tight-grained pieces)
 
-Understanding these associations helps you choose wood that supports the historical story your miniature is telling. You can see examples of period-appropriate wood choices throughout my [gallery](/gallery/).
+Compare the grain on my [black walnut Queen Anne highboy](/gallery/highboy-dresser/) with the quieter surfaces on my [cherry Shaker pencil-post bed](/gallery/four-poster-bed/). Both are 1:12 scale, and each wood suits a different set of details. If you would like to discuss the wood for a specific piece, you can [start a commission inquiry](/commissions/).
 
 ## Final Thoughts on Wood Selection
 

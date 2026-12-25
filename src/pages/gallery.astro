@@ -1,10 +1,10 @@
 ---
 export const prerender = true;
 
+import ResponsiveImage from '@/components/elements/responsive-image.astro';
 import RelatedReading from '@/components/sections/related-reading.astro';
 import {
   galleryContactHref,
-  GALLERY_IMAGE_SIZES,
   GALLERY_ITEMS,
   GALLERY_STATUS,
   piecePath,
@@ -66,6 +66,19 @@ function relatedPostHref(href: string): string {
   return href.endsWith('/') ? href : `${href}/`;
 }
 
+const gallerySections = [
+  {
+    id: 'available',
+    title: 'Available now',
+    items: GALLERY_ITEMS.filter((item) => item.availability === 'available'),
+  },
+  {
+    id: 'museum-and-commissions',
+    title: 'Museum collection and commissions',
+    items: GALLERY_ITEMS.filter((item) => item.availability !== 'available'),
+  },
+];
+
 const lightboxItems = GALLERY_ITEMS.map((item) => {
   const status = GALLERY_STATUS[item.availability];
   return {
@@ -96,7 +109,7 @@ const lightboxItems = GALLERY_ITEMS.map((item) => {
 >
   <script
     type="application/ld+json"
-    set:html={JSON.stringify(galleryCollectionNode())}
+    set:html={JSON.stringify(galleryCollectionNode(gallerySections.flatMap(({ items }) => items)))}
   />
   <section class="hero-padding container space-y-12">
     <div class="mx-auto max-w-3xl space-y-6 text-center">
@@ -104,112 +117,124 @@ const lightboxItems = GALLERY_ITEMS.map((item) => {
         The Collection
       </h1>
       <p class="text-xl leading-8 text-balance">
-        Museum-exhibited 1/12 scale furniture, each piece representing hundreds
-        of hours of handcraft. Works in the KSB Miniatures Collection are not
-        for sale. Other pieces are marked available or commission only —
-        inquire to collect or commission similar work.
+        Browse handcrafted 1/12 scale furniture in fine hardwoods. See which pieces
+        are available now, what you can see at the KSB Miniatures Collection, and
+        which designs Scott can make by commission.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-      {
-        GALLERY_ITEMS.map((item) => {
-          const plain = stripHtml(item.description);
-          const preview = truncateText(plain, 225);
-          const status = GALLERY_STATUS[item.availability];
-          const inquireHref = galleryContactHref(item.availability, item.id);
-          const pageHref = piecePath(item.id);
-          const relatedHref = item.relatedPost
-            ? relatedPostHref(item.relatedPost)
-            : null;
-          const imageSize = GALLERY_IMAGE_SIZES[item.images[0]] ?? { width: 800, height: 600 };
-          return (
-            <article id={item.id} class="overflow-hidden">
-              <div class="group overflow-hidden border-none shadow-none">
-                <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                  <a href={pageHref}>
-                    <img
-                      src={item.images[0]}
-                      alt={item.alt}
-                      loading="lazy"
-                      width={imageSize.width}
-                      height={imageSize.height}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </a>
-                  <div class="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
-                </div>
-                <div class="space-y-3 px-2 pt-4">
-                  <p class="text-muted-foreground text-xs font-medium uppercase tracking-wider">
-                    {status.label}
-                  </p>
-                  {(item.priceLabel || item.availability === 'available') && (
-                    <p class="text-sm leading-6">
-                      {item.priceLabel || 'Price on request. Ask about deposit and lead time.'}
-                    </p>
-                  )}
-                  <h2 class="text-xl font-bold">
-                    <a href={pageHref} class="hover:text-primary transition-colors">
-                      {item.title}
-                    </a>
-                  </h2>
-                  <p class="text-muted-foreground leading-7">{preview}</p>
-                  <details>
-                    <summary class="text-primary mt-1 cursor-pointer list-none text-sm font-medium hover:underline [&::-webkit-details-marker]:hidden">
-                      Read more
-                    </summary>
-                    <div
-                      class="text-muted-foreground [&_a]:text-primary mt-2 leading-7 [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:opacity-80"
-                      set:html={item.description}
-                    />
-                  </details>
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <button
-                      type="button"
-                      data-gallery-open={item.id}
-                      class="text-muted-foreground cursor-pointer text-sm font-medium hover:underline"
-                    >
-                      Quick view
-                    </button>
-                    <a
-                      href={inquireHref}
-                      class="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
-                    >
-                      {status.cta}
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="size-3.5"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                      </svg>
-                    </a>
-                    {relatedHref && (
-                      <a
-                        href={relatedHref}
-                        class="text-muted-foreground inline-flex items-center gap-1 text-sm font-medium hover:underline"
-                      >
-                        Read Similar Story
+    {
+      gallerySections.map(({ id, title, items }) => (
+        <section aria-labelledby={id} class="space-y-6">
+          <h2 id={id} class="scroll-mt-6 text-3xl font-bold">
+            {title}
+          </h2>
+          {id === 'available' && items.length === 0 && (
+            <p>
+              No finished pieces are currently available.{' '}
+              <a href="/commissions/" class="text-primary underline underline-offset-2">
+                Commission a piece
+              </a>
+              .
+            </p>
+          )}
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {items.map((item) => {
+              const plain = stripHtml(item.description);
+              const preview = truncateText(plain, 225);
+              const status = GALLERY_STATUS[item.availability];
+              const inquireHref = galleryContactHref(item.availability, item.id);
+              const pageHref = piecePath(item.id);
+              const relatedHref = item.relatedPost
+                ? relatedPostHref(item.relatedPost)
+                : null;
+              return (
+                <article id={item.id} class="overflow-hidden">
+                  <div class="group overflow-hidden border-none shadow-none">
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                      <a href={pageHref}>
+                        <ResponsiveImage
+                          src={item.images[0]}
+                          alt={item.alt}
+                          loading="lazy"
+                          sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 1.75rem), (max-width: 1231px) calc(33.33vw - 2rem), 379px"
+                          class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
                       </a>
-                    )}
+                      <div class="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
+                    </div>
+                    <div class="space-y-3 px-2 pt-4">
+                      <p class="text-muted-foreground text-xs font-medium uppercase tracking-wider">
+                        {status.label}
+                      </p>
+                      {(item.priceLabel || item.availability === 'available') && (
+                        <p class="text-sm leading-6">
+                          {item.priceLabel || 'Price on request. Ask about deposit and lead time.'}
+                        </p>
+                      )}
+                      <h3 class="text-xl font-bold">
+                        <a href={pageHref} class="hover:text-primary transition-colors">
+                          {item.title}
+                        </a>
+                      </h3>
+                      <p class="text-muted-foreground leading-7">{preview}</p>
+                      <details>
+                        <summary class="text-primary mt-1 cursor-pointer list-none text-sm font-medium hover:underline [&::-webkit-details-marker]:hidden">
+                          Read more
+                        </summary>
+                        <div
+                          class="text-muted-foreground [&_a]:text-primary mt-2 leading-7 [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:opacity-80"
+                          set:html={item.description}
+                        />
+                      </details>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <button
+                          type="button"
+                          data-gallery-open={item.id}
+                          class="text-muted-foreground cursor-pointer text-sm font-medium hover:underline"
+                        >
+                          Quick view
+                        </button>
+                        <a
+                          href={inquireHref}
+                          class="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
+                        >
+                          {status.cta}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="size-3.5"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                          </svg>
+                        </a>
+                        {relatedHref && (
+                          <a
+                            href={relatedHref}
+                            class="text-muted-foreground inline-flex items-center gap-1 text-sm font-medium hover:underline"
+                          >
+                            Read Similar Story
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </article>
-          );
-        })
-      }
-    </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
   </section>
 
   <script

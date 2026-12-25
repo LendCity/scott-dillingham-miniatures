@@ -1,5 +1,5 @@
 ---
-import { GALLERY_ITEMS } from '@/consts';
+import { GALLERY_ITEMS, piecePath } from '@/consts';
 
 interface Props {
   lockedSubject?: 'general' | 'commission' | 'collection' | 'collaboration';
@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { lockedSubject, showPieceType = false } = Astro.props;
+const formPage = Astro.url.pathname.startsWith('/commissions') ? 'commissions' : 'contact';
 
 const inputClass =
   'border-input placeholder:text-input selection:bg-primary selection:text-primary-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 flex h-11 w-full min-w-0 rounded-lg border bg-transparent px-3 py-1 text-base outline-none transition-[color,box-shadow] focus-visible:ring-[3px] md:text-sm';
@@ -18,9 +19,17 @@ const availablePieces = GALLERY_ITEMS.filter((item) => item.availability === 'av
 const pieceTitles = Object.fromEntries(
   GALLERY_ITEMS.map((item) => [item.id, item.title]),
 );
+const galleryPaths = GALLERY_ITEMS.map((item) => piecePath(item.id)).join(' ');
 ---
 
-<form method="post" action="/api/contact/" class="flex flex-col gap-6">
+<form
+  method="post"
+  action="/api/contact/"
+  class="flex flex-col gap-6"
+  data-inquiry-form
+  data-gallery-paths={galleryPaths}
+>
+  <input type="hidden" name="formPage" value={formPage} />
   <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
     <label for="website">Website</label>
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
@@ -100,7 +109,7 @@ const pieceTitles = Object.fromEntries(
   }
 
   <div class="space-y-1.5">
-    <label class={labelClass} for="budget">Your budget</label>
+    <label class={labelClass} for="budget">Project scope</label>
     <select id="budget" name="budget" class={selectClass}>
       <option value="">Optional</option>
       <option value="discuss">Prefer to discuss</option>
@@ -133,6 +142,7 @@ const pieceTitles = Object.fromEntries(
     ></textarea>
   </div>
 
+  <p data-inquiry-error class="text-destructive text-sm" role="alert" tabindex="-1" hidden></p>
   <button
     type="submit"
     class="bg-primary text-primary-foreground inline-flex h-14 w-full cursor-pointer items-center justify-center rounded-md px-6 text-sm font-medium shadow-xs hover:bg-primary/95"
@@ -141,10 +151,10 @@ const pieceTitles = Object.fromEntries(
   </button>
 </form>
 
-<script is:inline define:vars={{ pieceTitles, availablePieces }}>
+<script is:inline define:vars={{ pieceTitles, availablePieces, lockedSubject }}>
   (function () {
     var params = new URLSearchParams(window.location.search);
-    var subject = params.get('subject');
+    var subject = lockedSubject || params.get('subject');
     var select = document.getElementById('subject');
     if (subject && select) {
       var allowed = ['general', 'commission', 'collection', 'collaboration'];
@@ -160,4 +170,60 @@ const pieceTitles = Object.fromEntries(
       }
     }
   })();
+</script>
+
+<script>
+  import { classifyInquirySource } from '@/lib/inquiry-attribution';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const error = form.querySelector<HTMLElement>('[data-inquiry-error]');
+    if (!button || !error) continue;
+
+    const submissionId = crypto.randomUUID?.();
+    const attribution = classifyInquirySource(
+      new URL(window.location.href),
+      document.referrer,
+      form.dataset.galleryPaths?.split(' ') ?? [],
+    );
+    const buttonLabel = button.textContent;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...Object.fromEntries(new FormData(form)),
+            submissionId,
+            ...attribution,
+          }),
+          signal: AbortSignal.timeout?.(20_000),
+        });
+        const result = await response.json();
+        if (!result || typeof result !== 'object') throw new Error('Invalid inquiry response');
+        if (response.ok && 'success' in result && result.success === true) {
+          window.location.assign('/message-sent/');
+          return;
+        }
+        error.textContent =
+          'error' in result && typeof result.error === 'string'
+            ? result.error
+            : 'The message could not be sent. Please try again.';
+      } catch {
+        error.textContent = 'Sending could not be confirmed. Please retry the same message.';
+      } finally {
+        button.disabled = false;
+        button.textContent = buttonLabel;
+      }
+      error.hidden = false;
+      error.focus();
+    });
+  }
 </script>

@@ -367,8 +367,8 @@ export function visualArtworkNode(item: GalleryItem) {
   return artwork;
 }
 
-export function galleryCollectionNode() {
-  const hasKsb = GALLERY_ITEMS.some((item) => item.availability === 'museum');
+export function galleryCollectionNode(items: GalleryItem[]) {
+  const hasKsb = items.some((item) => item.availability === 'museum');
 
   return {
     '@context': 'https://schema.org',
@@ -388,8 +388,8 @@ export function galleryCollectionNode() {
         breadcrumb: { '@id': breadcrumbId(`${SITE_URL}/gallery/`) },
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: GALLERY_ITEMS.length,
-          itemListElement: GALLERY_ITEMS.map((item, index) => ({
+          numberOfItems: items.length,
+          itemListElement: items.map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             item: visualArtworkNode(item),

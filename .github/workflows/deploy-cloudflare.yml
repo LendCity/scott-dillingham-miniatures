@@ -64,8 +64,6 @@ jobs:
       - if: github.event_name == 'workflow_dispatch'
         run: npm run build
         env:
-          # Workers Builds sets the same build variable on its trigger.
-          PUBLIC_CF_BEACON_TOKEN: ${{ secrets.PUBLIC_CF_BEACON_TOKEN }}
           # Repo variable; leave unset to keep the list signup off.
           PUBLIC_LIST_SIGNUP: ${{ vars.PUBLIC_LIST_SIGNUP }}
       - if: github.event_name == 'workflow_dispatch'

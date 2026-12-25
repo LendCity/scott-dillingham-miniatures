@@ -2,7 +2,7 @@
 title: "1:12 vs 1:24: Best Scale for Dollhouse Building (+Chart)"
 description: "1:12 is usually best for dollhouse building (joinery & accessories); choose 1:24 when space is tight. Inches/mm chart for doors, rooms, chairs, and ceilings."
 pubDate: "2025-02-20"
-updatedDate: "2026-11-21"
+updatedDate: "2026-12-25"
 image: "/images/blog/understanding-dollhouse-scales.webp"
 authorName: "Scott Dillingham"
 authorImage: "/avatar/avatar1.png"
@@ -13,7 +13,10 @@ imageAlt: "Two tiny wooden chairs of different sizes, one with a wood seat and o
 
 **Best scale for dollhouse building — short answer:** Choose **1:12** (1 inch = 1 foot) when you want fine joinery, intricate detail, and the widest selection of furniture and accessories. Choose **1:24** (½ inch = 1 foot) when you need a full multi-room dollhouse in a small footprint. Most serious builders start at 1:12; switch to 1:24 only when space forces it.
 
-<div class="not-prose my-8 overflow-x-auto rounded-2xl border bg-card">
+<button type="button" data-print-scale-reference hidden class="not-prose rounded-full border px-4 py-2 text-sm font-medium hover:underline">Print scale chart</button>
+
+<div id="dollhouse-scale-reference" class="not-prose my-8 overflow-x-auto rounded-2xl border bg-card">
+  <p class="hidden print:block print:mb-2 print:text-lg print:font-semibold">Scott Dillingham Miniatures · Dollhouse Scale Reference</p>
   <table class="w-full border-collapse text-left text-sm md:text-base">
     <caption class="border-b px-4 py-3 text-left text-sm font-semibold md:px-5">
       1:12 vs 1:24 vs 1:48 Scale Dimensional Conversion Chart (Inches &amp; Millimeters)
@@ -79,6 +82,7 @@ imageAlt: "Two tiny wooden chairs of different sizes, one with a wood seat and o
       </tr>
     </tbody>
   </table>
+  <p class="border-t px-4 py-3 text-sm md:px-5">Divide the real measurement by 12, 24, or 48. The chart gives planning dimensions. Measure the actual piece and the space it needs before buying or cutting.</p>
 </div>
 
 ## 1:12 vs 1:24 for dollhouse building
@@ -86,6 +90,15 @@ imageAlt: "Two tiny wooden chairs of different sizes, one with a wood seat and o
 One of the first questions every new miniature enthusiast asks is which dollhouse scale is best. Walk into a miniatures show and you will see pieces in several sizes, each labeled with a ratio that can look cryptic at first. Getting the scale wrong leads to expensive mismatches — a 1:24 chair next to a 1:12 table never looks right.
 
 I work primarily in 1/12 scale, but I have built pieces at other scales as well. Each has its own appeal, limits, and community. Below is how 1:12 and 1:24 compare for building and collecting, plus the other scales worth knowing.
+
+### Room-box example with a dining table
+
+A 12-by-16-foot dining room takes up 12 by 16 inches at 1:12 and 6 by 8 inches at 1:24, before you add the walls. The 1:24 version uses a quarter of the interior floor area. A full-size 30-inch table would stand 2½ inches high at 1:12 or 1¼ inches high at 1:24. Use those figures to sketch the room, then check the actual tabletop footprint and allow space for chairs to pull out.
+
+<figure class="max-w-xl">
+  <img src="/images/gallery/shaker-d-ring-table.webp" width="907" height="538" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" alt="Cherry miniature dining table with rounded ends and tapered legs, shown with its extension leaves fitted">
+  <figcaption>My <a href="/gallery/shaker-d-ring-table/">1:12 Shaker D-ring table</a> has removable extension leaves. Check the tabletop footprint both with and without the leaves when planning a dining room around an extension table.</figcaption>
+</figure>
 
 ## The three major dollhouse scales
 

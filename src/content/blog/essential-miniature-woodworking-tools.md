@@ -2,7 +2,7 @@
 title: "Essential Tools for Miniature Woodworking"
 description: "Starter toolkit for miniature woodworking at 1/12: jeweler's saw, micro chisels, files, magnification, and finishing gear for precision crafting."
 pubDate: "2025-03-12"
-updatedDate: "2026-11-21"
+updatedDate: "2026-12-25"
 image: "/images/blog/essential-tools.webp"
 authorName: "Scott Dillingham"
 authorImage: "/avatar/avatar1.png"
@@ -14,6 +14,21 @@ imageAlt: "Overhead layout of miniature woodworking tools including rulers, file
 The right **miniature woodworking tools** make precision crafting possible; the wrong ones make it frustrating. Over years at the bench I have refined my toolkit to the essentials — jeweler's saw, micro chisels, files, magnification, and finishing gear — and discarded the gimmicks. This guide covers every category you need for serious 1/12 scale miniature furniture. If you are still choosing a scale, read [1:12 vs 1:24 for dollhouse building](/blog/understanding-dollhouse-scales/) first so your tools match the work.
 
 I should note upfront that good tools are an investment, not an expense. A quality micro chisel will serve you for decades. A cheap one will dull quickly, chip at the edge, and produce inferior work from the first cut. Buy the best you can afford and add to your collection gradually as your skills demand new capabilities.
+
+## Starter checklist for a first 1:12 project
+
+A simple Shaker-style bench is a good first build. It has four legs, two stretchers, and a flat seat. Start with the tools needed to cut the legs to the same length and get the bench to sit flat.
+
+- **Mark** the parts with a finely graduated six-inch steel ruler and a fine-lead mechanical pencil. Use a small engineer's square to check your cut lines.
+- **Hold** the stock in a small padded vise. A magnifying headband or desk magnifier and a task light help you see the line while you cut.
+- **Cut** with a jeweler's saw fitted with a 2/0 blade. Keep a sharp craft knife for scoring and trimming.
+- **Fit** the parts with flat and half-round needle files. Wrap 220-, 320-, or 400-grit paper around a small block or dowel for controlled sanding. Dry-fit the pieces before gluing and use clothespins or binder clips to hold the joints.
+- **Add tools as the work calls for them.** Calipers help you match stock thickness. A small flat chisel comes in handy when you are ready to cut square-sided mortises.
+
+<figure class="max-w-md">
+  <img src="/images/gallery/four-poster-bed.webp" width="907" height="907" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" alt="Finished cherry miniature bed with four tapered pencil posts and a canopy frame">
+  <figcaption>The four tapered posts of my <a href="/gallery/four-poster-bed/">finished 1:12 Shaker pencil-post bed</a> show the value of matching the parts before assembly.</figcaption>
+</figure>
 
 ## Cutting Tools
 

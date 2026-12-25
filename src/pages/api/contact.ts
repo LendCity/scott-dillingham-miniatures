@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { Resend } from 'resend';
 
-import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, GALLERY_ITEMS, SITE_URL } from '@/consts';
+import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, GALLERY_ITEMS, piecePath, SITE_URL } from '@/consts';
+import { inquiryReferrerPage, inquirySource } from '@/lib/inquiry-attribution';
 import { withinRateLimit } from '@/lib/rate-limit';
 
 export const prerender = false;
@@ -13,8 +14,17 @@ const MAX_SUBJECT = 200;
 const MAX_MESSAGE = 5000;
 const MAX_SHORT = 200;
 const MAX_BODY_BYTES = 16_384;
+const SEND_ERROR = 'The message could not be sent. Please try again.';
+const GALLERY_PATHS = GALLERY_ITEMS.map((item) => piecePath(item.id));
 
-const BUDGET_LABELS: Record<string, string> = {
+const SUBJECT_LABELS: Record<string, string> = {
+  general: 'General Inquiry',
+  commission: 'Commission Request',
+  collection: 'Collection Question',
+  collaboration: 'Collaboration',
+};
+
+const PROJECT_SCOPE_LABELS: Record<string, string> = {
   discuss: 'Prefer to discuss',
   smaller: 'A smaller piece',
   'chair-table-bed': 'A chair, table, or bed',
@@ -27,6 +37,32 @@ const TIMELINE_LABELS: Record<string, string> = {
   'this-year': 'Hoping this year',
   ready: 'Whenever it is ready',
 };
+
+const RETRY_FIELDS = [
+  'name',
+  'email',
+  'subject',
+  'message',
+  'piece',
+  'pieceType',
+  'budget',
+  'timeline',
+  'formPage',
+  'referralSource',
+  'referrerPage',
+  'submissionId',
+];
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+async function sha256(value: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function inquiryPage(value: unknown): 'contact' | 'commissions' | 'unknown' {
+  return value === 'contact' || value === 'commissions' ? value : 'unknown';
+}
 
 function escapeHtml(value: string): string {
   return String(value)
@@ -82,23 +118,57 @@ function originAllowed(request: Request): boolean {
 function jsonResponse(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 }
 
-function htmlError(message: string, status = 400) {
-  const safe = escapeHtml(message);
+function htmlError(message: string, status: number, retry?: Record<string, unknown>) {
+  const page = inquiryPage(retry?.formPage) === 'commissions' ? '/commissions/' : '/contact/';
+  const retryForm = retry
+    ? `<p>You can retry with the same details. Use your browser’s Back button to edit them.</p>
+       <form method="post" action="/api/contact/">
+         ${RETRY_FIELDS.map((field) => {
+           const value = escapeHtml(String(retry[field] ?? ''));
+           return `<input type="hidden" name="${field}" value="${value}">`;
+         }).join('\n')}
+         <button type="submit">Retry sending</button>
+       </form>`
+    : '';
   return new Response(
-    `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Contact</title></head><body><p>${safe}</p><p><a href="/contact/">Back to contact</a></p></body></html>`,
+    `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Message pending</title>
+  </head>
+  <body>
+    <main>
+      <h1>Message pending</h1>
+      <p>${escapeHtml(message)}</p>
+      ${retryForm}
+      <p><a href="${page}">Return to the inquiry page</a></p>
+    </main>
+  </body>
+</html>`,
     {
       status,
-      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+      },
     },
   );
 }
 
-function respondError(request: Request, message: string, status: number) {
-  if (isNativeFormPost(request)) return htmlError(message, status);
+function respondError(
+  request: Request,
+  message: string,
+  status: number,
+  retry?: Record<string, unknown>,
+) {
+  if (isNativeFormPost(request)) return htmlError(message, status, retry);
   return jsonResponse({ error: message }, status);
 }
 
@@ -106,7 +176,7 @@ function respondSuccess(request: Request) {
   if (isNativeFormPost(request)) {
     return new Response(null, {
       status: 303,
-      headers: { Location: '/message-sent/' },
+      headers: { Location: '/message-sent/', 'Cache-Control': 'no-store' },
     });
   }
   return jsonResponse({ success: true }, 200);
@@ -171,15 +241,18 @@ export const POST: APIRoute = async ({ request }) => {
   const name = String(body?.name ?? '').trim();
   const email = String(body?.email ?? '').trim();
   const subject = String(body?.subject ?? '').trim();
-  const message = String(body?.message ?? '').trim();
+  const message = String(body?.message ?? '').replace(/\r\n?/g, '\n').trim();
   const pieceRaw = String(body?.piece ?? '').trim();
   const pieceType = String(body?.pieceType ?? '').trim();
-  const budgetKey = String(body?.budget ?? '').trim();
+  const scopeKey = String(body?.budget ?? '').trim();
   const timelineKey = String(body?.timeline ?? '').trim();
-  const knownPiece = GALLERY_ITEMS.find((item) => item.id === pieceRaw);
+  const pieceKey = pieceRaw.toLowerCase();
+  const knownPiece = GALLERY_ITEMS.find(
+    (item) => item.id === pieceKey || item.title.toLowerCase() === pieceKey,
+  );
   const piece = knownPiece?.title || pieceRaw;
-  const budget = BUDGET_LABELS[budgetKey] || '';
-  const timeline = TIMELINE_LABELS[timelineKey] || '';
+  const scope = Object.hasOwn(PROJECT_SCOPE_LABELS, scopeKey) ? PROJECT_SCOPE_LABELS[scopeKey] : '';
+  const timeline = Object.hasOwn(TIMELINE_LABELS, timelineKey) ? TIMELINE_LABELS[timelineKey] : '';
 
   if (
     name.length > MAX_NAME ||
@@ -200,23 +273,18 @@ export const POST: APIRoute = async ({ request }) => {
     return respondError(request, 'A valid email is required.', 400);
   }
 
-  const subjectLabels: Record<string, string> = {
-    general: 'General Inquiry',
-    commission: 'Commission Request',
-    collection: 'Collection Question',
-    collaboration: 'Collaboration',
-  };
-
-  const subjectLabel = subjectLabels[subject] || (subject ? subject : 'None selected');
+  const intent = Object.hasOwn(SUBJECT_LABELS, subject) ? subject : 'unspecified';
+  const subjectLabel = SUBJECT_LABELS[intent] ?? (subject || 'None selected');
   const subjectLine = subject
-    ? `[Website] ${subjectLabels[subject] || subject} from ${name}`
+    ? `[Website] ${subjectLabel} from ${name}`
     : `[Website] Message from ${name}`;
 
+  let receipt: string;
   try {
     const apiKey = workerSecret('RESEND_API_KEY');
     if (!apiKey) {
       console.error('Contact form missing RESEND_API_KEY');
-      return respondError(request, 'Failed to send message. Please try again.', 500);
+      return respondError(request, SEND_ERROR, 500, body);
     }
 
     const from = workerSecret('RESEND_FROM_EMAIL') || CONTACT_FROM_EMAIL;
@@ -225,11 +293,11 @@ export const POST: APIRoute = async ({ request }) => {
     const detail = [
       piece ? `<p><strong>Piece:</strong> ${escapeHtml(piece)}</p>` : '',
       pieceType ? `<p><strong>Kind of piece:</strong> ${escapeHtml(pieceType)}</p>` : '',
-      budget ? `<p><strong>Budget:</strong> ${escapeHtml(budget)}</p>` : '',
+      scope ? `<p><strong>Project scope:</strong> ${escapeHtml(scope)}</p>` : '',
       timeline ? `<p><strong>Timing:</strong> ${escapeHtml(timeline)}</p>` : '',
     ].join('');
 
-    const { error } = await resend.emails.send({
+    const emailPayload = {
       from,
       to: CONTACT_TO_EMAIL,
       replyTo: email,
@@ -243,21 +311,41 @@ export const POST: APIRoute = async ({ request }) => {
         <hr />
         <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
       `,
-    });
+    };
+    const browserId = String(body.submissionId ?? '');
+    // Retrying the same send reuses the key, including for a native POST.
+    // Edits create a new key. Raw form values and this key stay out of logs.
+    const payloadHash = await sha256(JSON.stringify(emailPayload));
+    const idempotencyKey = `inquiry/${UUID.test(browserId) ? browserId : 'native'}/${payloadHash}`;
+    const { data, error } = await resend.emails.send(emailPayload, { idempotencyKey });
 
-    if (error) {
-      const err = error as { name?: string; message?: string; statusCode?: number };
-      console.error('Contact form Resend error:', err.statusCode ?? err.name, err.message ?? error);
-      return respondError(request, 'Failed to send message. Please try again.', 500);
+    if (error || !data?.id) {
+      console.error('Contact provider rejected the send:', error?.statusCode ?? 'no receipt');
+      const message =
+        error?.name === 'concurrent_idempotent_requests'
+          ? 'This message is still being sent. Wait a moment, then retry.'
+          : SEND_ERROR;
+      return respondError(request, message, 500, body);
     }
-
-    // No auto-reply to the submitted address: the only guards here are the
-    // honeypot and an Origin check, so sending to user input would make this
-    // an open relay from the studio domain. /message-sent/ confirms instead.
-
-    return respondSuccess(request);
-  } catch (error) {
-    console.error('Contact form error:', error);
-    return respondError(request, 'Failed to send message. Please try again.', 500);
+    receipt = data.id;
+  } catch {
+    console.error('Contact provider request failed.');
+    return respondError(request, SEND_ERROR, 500, body);
   }
+
+  try {
+    console.info({
+      event: 'inquiry_accepted',
+      receipt: await sha256(`inquiry-accepted:${receipt}`),
+      page: inquiryPage(body.formPage),
+      source: inquirySource(body.referralSource),
+      referrerPage: inquiryReferrerPage(body.referrerPage, GALLERY_PATHS),
+      piece: knownPiece?.id ?? 'unspecified',
+      intent,
+    });
+  } catch {
+    console.error('Could not record the accepted inquiry event.');
+  }
+
+  return respondSuccess(request);
 };

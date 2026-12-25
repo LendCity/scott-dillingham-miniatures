@@ -1,8 +1,8 @@
 ---
 export const prerender = true;
 
+import ResponsiveImage from '@/components/elements/responsive-image.astro';
 import {
-  GALLERY_IMAGE_SIZES,
   GALLERY_ITEMS,
   SOCIAL_LINKS,
   UPCOMING_SHOWS,
@@ -55,24 +55,19 @@ const pageSchema = {
       </p>
       <ul class="grid grid-cols-1 gap-6 sm:grid-cols-3">
         {
-          museumPieces.map((item) => {
-            const imageSize = GALLERY_IMAGE_SIZES[item.images[0]] ?? { width: 800, height: 600 };
-            return (
+          museumPieces.map((item) => (
               <li>
                 <a href={piecePath(item.id)} class="group block space-y-3">
-                  <img
+                  <ResponsiveImage
                     src={item.images[0]}
                     alt={item.alt}
-                    width={imageSize.width}
-                    height={imageSize.height}
-                    loading="lazy"
+                    sizes="(max-width: 639px) calc(100vw - 32px), 240px"
                     class="aspect-[4/3] w-full rounded-2xl object-cover"
                   />
                   <span class="group-hover:text-primary block font-semibold">{item.title}</span>
                 </a>
               </li>
-            );
-          })
+          ))
         }
       </ul>
     </div>

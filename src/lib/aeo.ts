@@ -17,7 +17,7 @@ function museumCountWord(): string {
 }
 
 /** Last-reviewed date fallback for AI citation files (not arbitrary build time). */
-export const AEO_LAST_UPDATED = '2026-11-18';
+export const AEO_LAST_UPDATED = '2026-12-25';
 
 export type LlmsPost = {
   id: string;
@@ -99,10 +99,10 @@ const CORE_PAGES = [
       `${museumCountWord()} in the KSB Miniatures Collection, Maysville, Kentucky. Show dates are listed when a booking is confirmed.`,
   },
   {
-    title: 'Contact — Commission a Piece',
+    title: 'Contact the Studio',
     path: '/contact/',
     description:
-      'Request a custom 1/12 scale commission or inquire about pieces marked available.',
+      'Contact Scott Dillingham about available pieces, the collection or miniature woodworking.',
   },
 ] as const;
 

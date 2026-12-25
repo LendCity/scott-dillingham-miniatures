@@ -54,6 +54,7 @@ const inputClass =
             id={`list-email-${source}`}
             name="email"
             placeholder="your@email.com"
+            aria-describedby={`list-privacy-${source}`}
             required
             maxlength="254"
           />
@@ -64,6 +65,11 @@ const inputClass =
             {buttonLabel}
           </button>
         </form>
+        <p id={`list-privacy-${source}`} class="text-muted-foreground text-sm">
+          Join to receive emails about new pieces and commission openings. You can
+          ask to leave through the <a href="/contact/" class="underline underline-offset-2">studio contact page</a>.
+          See the <a href="/privacy-policy/" class="underline underline-offset-2">privacy policy</a>.
+        </p>
       </div>
     </section>
   )
