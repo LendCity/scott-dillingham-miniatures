@@ -13,7 +13,7 @@ Read [features/README.md](features/README.md) before a run. Drive one mapped fea
 
 Assigned bind: `127.0.0.1:4318`. The README's `http://localhost:4321` is the unassigned Astro default. Never use 4321 for this skill.
 
-`scripts/launch.sh` requires Node `>=22.12.0` (Astro 7). It uses PATH `node` when that version is new enough, otherwise `$HOME/.local/node22/bin/node` (then `$HOME/.local/node-v22.20.0/bin/node`). Override with `VERIFY_NODE`. Child `npm run dev` inherits that Node, not a Node 20 on PATH.
+`scripts/launch.sh` requires Node `>=22.23.4` (Astro 7). It uses PATH `node` when that version is new enough, otherwise `$HOME/.local/node22/bin/node` (then `$HOME/.local/node-v22.20.0/bin/node`). Override with `VERIFY_NODE`. Child `npm run dev` inherits that Node, not a Node 20 on PATH.
 
 Two verification instances cannot share 4318. Astro 7 also refuses a second `astro dev` in this checkout on any port. Content is read from this checkout (no disposable data dir). If 4318 is already listening, or if another Astro dev is already running in this checkout, stop and report BLOCKED. Do not kill the occupant. Do not pass `--force`. Do not drive an instance you did not start.
 
@@ -67,7 +67,7 @@ Fail and stop if the port owner is not the PID tree you started.
 
 Harness: HTTP for prerendered HTML, Playwright when a click, search box, or gallery lightbox is required. Prefer link text, `aria-label`, `data-*`, element `id`, and route paths.
 
-Base URL is always `http://127.0.0.1:4318`. Request marketing routes with a trailing slash (`/gallery/`). Bare `/gallery` is 404 on local `astro dev`. Desktop nav is `md:flex` (hidden below that). Use a viewport at least 768px wide so the `Gallery`, `Workshop`, `About`, `Blog`, and `Contact` links are in the header. Below `md`, open the menu with the button that has `data-nav-toggle` and accessible name `Open main menu`.
+Base URL is always `http://127.0.0.1:4318`. Request marketing routes with a trailing slash (`/gallery/`). Bare `/gallery` is 404 on local `astro dev`. Desktop nav is `lg:flex` (hidden below that). Use a viewport at least 1024px wide so the `Gallery`, `Workshop`, `About`, `Blog`, and `Contact` links are in the header. Below `lg`, open the menu with the button that has `data-nav-toggle` and accessible name `Open main menu`.
 
 Stable handles from this checkout:
 
@@ -80,24 +80,26 @@ Stable handles from this checkout:
 | Theme | `button[data-theme-toggle][aria-label="Toggle theme"]` |
 | Mobile menu | `button[data-nav-toggle][aria-controls="mobile-nav"]` |
 | Home H1 | `[data-speakable="title"]` text `Scott Dillingham Miniatures` |
-| Home primary CTA | link `See what's available` → `/gallery/` |
+| Home primary CTA | link `See what's available` → `/gallery/#available` |
 | Home secondary CTA | link `Commission a piece` → `/commissions/` |
 | Home visit link | speakable description link `KSB Miniatures Collection, Maysville, Kentucky` → `/visit/` |
+| Home available count | speakable description link `{n} pieces available` → `/gallery/#available` |
 | Home commissions line | speakable description link `Commissions are open` → `/commissions/` |
 | Home highlights | heading `Gallery Highlights`; titles such as `Simon Willard Tall Case Clock Style` link to `/gallery/tall-case-clock/` |
 | Home workshop CTA | link `Explore the Workshop` → `/workshop/` |
 | Home FAQ | first `<details class="faq-item">` is open; question in `[data-speakable="faq-question"]` |
-| Gallery H1 | `The Collection` |
-| Piece card | `article#tall-case-clock` (also `#highboy-dresser`, `#four-poster-bed`, `#maloof-rocking-chair`, `#hepplewhite-shield-back-chair`, `#moser-continuous-arm-chair`, `#shaker-d-ring-table`) |
+| Gallery H1 | `The Collection`; section H2s `Available now` (`#available`) and `Museum collection and commissions` |
+| Piece card | `article#tall-case-clock` (also `#highboy-dresser`, `#four-poster-bed`, `#maloof-rocking-chair`, `#hepplewhite-shield-back-chair`, `#moser-continuous-arm-chair`, `#shaker-d-ring-table`); available cards render first under `Available now` |
 | Piece page | `/gallery/<id>/` e.g. `/gallery/tall-case-clock/`; H1 is the piece title |
-| Piece status | `Available` / `Commission only` / `Museum collection`. Available cards (`#highboy-dresser`, `#four-poster-bed`, `#shaker-d-ring-table`) also show `Price on request. Ask about deposit and lead time.` |
+| Piece status | `Available` / `Commission only` / `Museum collection`. Available cards (`#highboy-dresser`, `#four-poster-bed`, `#shaker-d-ring-table`) also show `Price on request. Ask about deposit and lead time.` Available piece pages use `Price on request. Ask about the piece and insured shipping.` and primary CTA `Ask for price and shipping date`; museum piece pages add `Where to see this piece` → `/visit/` |
+| Gallery card CTAs | available `Inquire` → `/contact/?subject=collection&piece=…`; museum `Commission a similar piece` → `/commissions/?piece=…`; commission-only `Commission` → `/commissions/?piece=…` |
 | Piece lightbox | `button[data-gallery-open]` labeled `Quick view`; dialog `#gallery-lightbox`; title is `#gallery-lightbox-title` (`<p>`); close control has accessible name `Close`; `[data-gallery-price]` is unhidden only for available pieces |
 | Blog index H1 | visible `h1` `Miniature Furniture Guides & Woodworking Journal` (document `<title>` shortens to Miniature Furniture Guides plus the brand suffix) |
 | Blog search | `input[placeholder="Search articles..."]` (`[data-blog-search]`); empty copy `No articles found.`; restore by clearing the input, not the `All` chip |
 | Article | `/blog/<slug>/` e.g. `/blog/complete-guide-1-12-scale-miniature-furniture/`; `h1[data-speakable="title"]` |
-| Contact | `/contact/`; `h1` `Let's Create Something Extraordinary` (document title contains `Commission a Piece`; that is not commissions proof); `Price on request. Ask about deposit and lead time.`; labels `Name`, `Email`, `Subject`, `Piece`, `Kind of piece`, `Your budget`, `Timing`, `Message`; submit text `Send Message` (no in-flight `Sending...` rename); footer `Start a Commission` is hidden here |
+| Contact | `/contact/`; `h1` `Contact the studio` (document title `Contact the Studio`; that is not commissions proof); `Price on request. Ask about deposit and lead time.`; labels `Name`, `Email`, `Subject`, `Piece`, `Kind of piece`, `Project scope`, `Timing`, `Message`; idle submit text `Send Message` (in-flight becomes `Sending…`); footer `Start a Commission` is hidden here |
 | Contact success | `/message-sent/`; `h1` `Message sent`; copy `Your note reached the studio.`; links `See the gallery` → `/gallery/` and `Commission a piece` → `/commissions/` |
-| Commissions | `/commissions/`; `h1` `Commission a piece` (`data-speakable="title"`); form heading `Tell me about the piece`; hidden `subject=commission`; no Subject select; FAQ under `Commission Questions` (first `faq-item` open) |
+| Commissions | `/commissions/`; `h1` `Custom 1:12 scale miniature furniture` (`data-speakable="title"`); form heading `Request a quote`; document title `1:12 Miniature Furniture Commissions`; hidden `subject=commission`; no Subject select; FAQ under `Commission Questions` (first `faq-item` open) |
 | Visit | `/visit/`; `h1` `See the work in person`; `KSB Miniatures Collection`; `Shows` |
 | Workshop | `/workshop/`; `h1` `The Maker's Workshop` (`data-speakable="title"`); process title `From Raw Hardwood to Finished Masterpiece`; process intro `[data-speakable="process-intro"]` |
 

@@ -29,7 +29,7 @@ This site uses `trailingSlash: 'always'`. Request marketing routes and the conta
 
 Recorded pids and the log live under `VERIFY_STATE_DIR` (default `/tmp/verify-miniatures`). Teardown is `vm cleanup`. That command kills only those pids. It does not delete evidence under `.cursor/skills/verify-miniatures/artifacts/`.
 
-If `npm` packages are missing, run `npm ci --legacy-peer-deps` first. Node is `>=22.12`. Chrome is `google-chrome` or `CHROME_PATH`.
+If `npm` packages are missing, run `npm ci --legacy-peer-deps` first. Node is `>=22.23.4`. Chrome is `google-chrome` or `CHROME_PATH`.
 
 ## Doctor
 
@@ -55,26 +55,28 @@ vm browser snapshot --path home/01-home.json
 vm browser screenshot --path home/01-home.png
 ```
 
-`browser start` uses a private Chrome profile under the state dir and a CDP port from `VERIFY_CDP_PORT` (default 9333). Pass `--width 390 --height 844` for the mobile nav. Default viewport is 1280x800, where desktop links show and `[data-nav-toggle]` is `md:hidden`.
+`browser start` uses a private Chrome profile under the state dir and a CDP port from `VERIFY_CDP_PORT` (default 9333). Pass `--width 390 --height 844` for the mobile nav. Default viewport is 1280x800, where desktop links show and `[data-nav-toggle]` is `lg:hidden` (desktop nav is `lg:flex`; below `lg` / 1024px use the mobile menu).
 
 Stable handles from this repo:
 
 | Control | Handle |
 | --- | --- |
 | Home hero | `h1` / `[data-speakable="title"]` text `Scott Dillingham Miniatures` |
-| Gallery CTA | link `See what's available` → `/gallery/` |
+| Gallery CTA | link `See what's available` → `/gallery/#available` |
 | Workshop CTA | link `Explore the Workshop` → `/workshop/` |
 | Nav | links `Gallery`, `Workshop`, `About`, `Blog`, `Contact` |
 | Commission | link `Commission a Piece` → `/commissions/` |
 | Footer CTA | link `Start a Commission` → `/commissions/` (hidden on `/blog/`, `/contact/`, `/commissions/`, `/message-sent/`, `/privacy-policy/`, `/terms-of-service/`, `/image-license/`) |
 | Theme | button `aria-label="Toggle theme"` |
-| Mobile menu | button `aria-label` / `sr-only` text `Open main menu`, `[data-nav-toggle]` |
+| Mobile menu | button `aria-label="Open main menu"`, `[data-nav-toggle]` |
 | Logo | `img[alt="Scott Dillingham Miniatures"]` → `/` |
-| Gallery heading | `h1` `The Collection` |
-| Gallery piece | `article#tall-case-clock`; open lightbox with button `Quick view`; open proof is `#gallery-lightbox.open === true` |
+| Gallery heading | `h1` `The Collection`; section H2s `Available now` (`#available`) and `Museum collection and commissions` |
+| Gallery piece | `article#tall-case-clock` (museum; first available card is `#highboy-dresser`); open lightbox with button `Quick view`; open proof is `#gallery-lightbox.open === true` |
+| Gallery CTAs | available cards `Inquire` → `/contact/?subject=collection&piece=…`; museum `Commission a similar piece` → `/commissions/?piece=…`; commission-only `Commission` → `/commissions/?piece=…` |
 | Lightbox close | button `Close` |
-| Contact fields | textboxes `Name`, `Email`, `Message`, `Piece`, `Kind of piece`; selects `#subject`, `#budget` (`Your budget`), `#timeline` (`Timing`) |
-| Contact submit | button `Send Message` (no in-flight `Sending...` rename) |
+| Contact | `/contact/`; `h1` `Contact the studio` (document title `Contact the Studio`); form heading `Write to Me` |
+| Contact fields | textboxes `Name`, `Email`, `Message`, `Piece`, `Kind of piece`; selects `#subject`, `#budget` (`Project scope`), `#timeline` (`Timing`) |
+| Contact submit | button `Send Message` (in-flight label becomes `Sending…` with a unicode ellipsis, then restores) |
 | Blog search | `type="search"` input matched by placeholder `Search articles...` (`--role searchbox --name "Search articles"`) |
 | Blog empty | text `No articles found.` |
 | Workshop heading | `h1` `The Maker's Workshop` |

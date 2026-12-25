@@ -21,7 +21,7 @@ node_ok() {
   rest="${ver#*.}"
   minor="${rest%%.*}"
   [ -n "${major:-}" ] && [ "$major" -gt 22 ] 2>/dev/null && return 0
-  [ -n "${major:-}" ] && [ "$major" -eq 22 ] && [ -n "${minor:-}" ] && [ "$minor" -ge 12 ] 2>/dev/null
+  [ -n "${major:-}" ] && [ "$major" -eq 22 ] && [ -n "${minor:-}" ] && [ "$minor" -ge 23 ] 2>/dev/null
 }
 
 pick_node() {
@@ -42,9 +42,9 @@ pick_node() {
       return 0
     fi
   done
-  echo "launch.sh: Node.js >= 22.12.0 is required (Astro 7). PATH node is too old or missing." >&2
+  echo "launch.sh: Node.js >= 22.23.4 is required (Astro 7). PATH node is too old or missing." >&2
   echo "launch.sh: found $(command -v node || echo none) $(node -v 2>/dev/null || true)" >&2
-  echo "launch.sh: set VERIFY_NODE to a Node 22.12+ binary, or put one on PATH." >&2
+  echo "launch.sh: set VERIFY_NODE to a Node 22.23.4+ binary, or put one on PATH." >&2
   exit 2
 }
 

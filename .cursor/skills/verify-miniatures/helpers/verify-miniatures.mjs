@@ -504,7 +504,7 @@ async function cmdBrowserStart(opts) {
     width,
     height,
     deviceScaleFactor: 1,
-    mobile: width < 768,
+    mobile: width < 1024,
   });
   cdp.close();
   print({ ok: true, reused: false, chromePid: child.pid, cdpPort, width, height });

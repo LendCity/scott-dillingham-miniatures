@@ -4,7 +4,7 @@ This directory is the maintained source for verifying visitor-facing behavior of
 
 ## Baseline preconditions
 
-- Launch this checkout with `npm run dev -- --host 127.0.0.1 --port 4318` (`astro dev`). Node `>=22.12.0`. `scripts/launch.sh` picks PATH node when it is new enough, otherwise `$HOME/.local/node22/bin/node`. Occupancy of 4318 is detected with `lsof` or, if `lsof` is missing, `ss`.
+- Launch this checkout with `npm run dev -- --host 127.0.0.1 --port 4318` (`astro dev`). Node `>=22.23.4`. `scripts/launch.sh` picks PATH node when it is new enough, otherwise `$HOME/.local/node22/bin/node`. Occupancy of 4318 is detected with `lsof` or, if `lsof` is missing, `ss`.
 - Base URL is `http://127.0.0.1:4318`. Do not use port 4321.
 - Write `/tmp/verify-scott-dillingham-miniatures-$RUN_ID.pid` at launch.
 - Run `scripts/doctor.sh` and require 200 on `/` and `/gallery/` from the PID tree you started.
@@ -17,7 +17,7 @@ This directory is the maintained source for verifying visitor-facing behavior of
 - Prefer link text, `aria-label`, `data-*`, card `id`, and path over CSS position.
 - Treat commands as literal.
 - HTTP (`curl`) is enough for prerendered HTML. Use Playwright when the path needs a click, search box, FAQ `<details>`, or the gallery lightbox.
-- Desktop header links are hidden below the `md` breakpoint. Use a viewport ≥ 768px, or open `Open main menu`.
+- Desktop header links are hidden below the `lg` breakpoint. Use a viewport ≥ 1024px, or open `Open main menu`.
 - This site uses `trailingSlash: 'always'`. Request `/gallery/`, `/blog/`, `/contact/`, `/workshop/`, `/commissions/`, `/visit/`, `/gallery/<id>/`, and `/api/contact/`. Bare paths without the trailing slash return 404 on local `astro dev`. Production `public/_redirects` may 301 those same paths; this skill only drives localhost.
 - Do not submit a complete contact form. Do not `wrangler deploy`.
 

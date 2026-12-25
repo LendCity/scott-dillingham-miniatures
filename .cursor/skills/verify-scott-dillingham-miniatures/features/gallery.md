@@ -4,18 +4,18 @@ Gallery is `/gallery/`. A visitor browses The Collection, reads a piece card, op
 
 ## Sub-features
 
-- `gallery-index` renders all seven `GALLERY_ITEMS` under `The Collection`.
+- `gallery-index` renders all seven `GALLERY_ITEMS` under `The Collection`, grouped into `Available now` and `Museum collection and commissions`.
 - `gallery-card` shows title (piece-page link), truncated description, `Read more`, `Quick view`, and `Read Similar Story`.
 - `gallery-availability` shows `Available`, `Commission only`, or `Museum collection`. Available pieces also show `Price on request. Ask about deposit and lead time.`
 - `gallery-lightbox` opens from `Quick view`; the dialog title is the piece name and the close control is `Close`.
 - `gallery-piece` is the prerendered page `/gallery/<id>/` with the piece H1.
-- `gallery-anchor` still identifies each card via `/gallery/#<id>`.
+- `gallery-anchor` still identifies each card via `/gallery/#<id>`; home CTA uses `/gallery/#available`.
 - `gallery-related` follows `Read Similar Story` to the piece's `relatedPost`.
 
 ## How to get to it (user POV)
 
 - Choose header `Gallery` (`/gallery/`).
-- Choose home `See what's available` or `View Full Gallery`.
+- Choose home `See what's available` (`/gallery/#available`) or `View Full Gallery` (`/gallery/`).
 - Choose footer Explore `Gallery`.
 - Open a piece page such as `/gallery/tall-case-clock/` or a leftover hash `/gallery/#tall-case-clock`.
 - Choose `Explore the Gallery` on a blog article (`Continue Your Journey`) or on the 404 page.
@@ -25,16 +25,16 @@ Gallery is `/gallery/`. A visitor browses The Collection, reads a piece card, op
 Preconditions:
 
 - Doctor reports 200 on `/` and `/gallery/`.
-- Viewport ≥ 768px so header `Gallery` is visible.
+- Viewport ≥ 1024px so header `Gallery` is visible.
 - Evidence dir is `.cursor/skills/verify-scott-dillingham-miniatures/evidence/gallery/`.
 
 - **Start on home.** Run `curl -sS -D evidence/gallery/before.headers.txt -o evidence/gallery/before.html http://127.0.0.1:4318/`. Status `200`. Body contains `See what's available` and `Scott Dillingham Miniatures`.
-- **Open gallery (HTTP).** Follow the user route. Run `curl -sS -D evidence/gallery/after.headers.txt -o evidence/gallery/after.html http://127.0.0.1:4318/gallery/`. Status `200`. `<title>` contains `Miniature Furniture Gallery`. Body contains `The Collection`, `id="tall-case-clock"`, `Simon Willard Tall Case Clock Style`, `Museum collection`, `Queen Anne Style Highboy`, `Price on request. Ask about deposit and lead time.`, `Shaker Style Pencil Post Bed`, `Sam Maloof Style Rocking Chair`, `Hepplewhite Shield Back Style Chair`, `Thomas Moser Continuous Arm Style Chair`, `Shaker Style D-Ring Table`, `Commission only`, `Quick view`, `data-gallery-open="tall-case-clock"`, `href="/gallery/tall-case-clock/"`, and `Collector&#39;s Library` (the visible heading is `Collector's Library`).
-- **Open gallery (browser).** From home, click the link named `See what's available` or the header link named `Gallery`. The URL is `/gallery/` and the H1 is `The Collection`.
-- **Piece card.** The first card is `article#tall-case-clock`. Status is `Museum collection`. Its title is an `<h2><a href="/gallery/tall-case-clock/">`. Description is truncated; `Read more` is a `<details>` summary. `Quick view` is `button[data-gallery-open="tall-case-clock"]`. `Read Similar Story` goes to `/blog/miniature-tall-case-clocks/`. `#highboy-dresser` is `Available` and includes `Price on request. Ask about deposit and lead time.`
-- **Open lightbox.** Click `Quick view` on `#tall-case-clock`. A `<dialog id="gallery-lightbox">` opens. The title is `#gallery-lightbox-title` (a `<p>`, not a heading) with text `Simon Willard Tall Case Clock Style`. Close control is `button[aria-label="Close"]`. `[data-gallery-price]` stays `hidden` on museum/commission pieces. The page URL stays `/gallery/`.
+- **Open gallery (HTTP).** Follow the user route. Run `curl -sS -D evidence/gallery/after.headers.txt -o evidence/gallery/after.html http://127.0.0.1:4318/gallery/`. Status `200`. `<title>` contains `Miniature Furniture Gallery`. Body contains `The Collection`, `Available now`, `Museum collection and commissions`, `id="tall-case-clock"`, `Simon Willard Tall Case Clock Style`, `Museum collection`, `Queen Anne Style Highboy`, `Price on request. Ask about deposit and lead time.`, `Shaker Style Pencil Post Bed`, `Sam Maloof Style Rocking Chair`, `Hepplewhite Shield Back Style Chair`, `Thomas Moser Continuous Arm Style Chair`, `Shaker Style D-Ring Table`, `Commission only`, `Quick view`, `data-gallery-open="tall-case-clock"`, `href="/gallery/tall-case-clock/"`, and `Collector&#39;s Library` (the visible heading is `Collector's Library`).
+- **Open gallery (browser).** From home, click the link named `See what's available` (URL `/gallery/#available`) or the header link named `Gallery` (URL `/gallery/`). The H1 is `The Collection`.
+- **Piece card.** Available section leads with `article#highboy-dresser` (`Available`, `Inquire` → `/contact/?subject=collection&piece=highboy-dresser`, price line `Price on request. Ask about deposit and lead time.`). Museum card `article#tall-case-clock` sits under `Museum collection and commissions`. Its title is an `<h3><a href="/gallery/tall-case-clock/">`. Description is truncated; `Read more` is a `<details>` summary. `Quick view` is `button[data-gallery-open="tall-case-clock"]`. `Read Similar Story` goes to `/blog/miniature-tall-case-clocks/`. Museum CTA is `Commission a similar piece` → `/commissions/?piece=tall-case-clock`.
+- **Open lightbox.** Click `Quick view` on `#tall-case-clock`. A `<dialog id="gallery-lightbox">` opens. The title is `#gallery-lightbox-title` (a `<p>`, not a heading) with text `Simon Willard Tall Case Clock Style`. Close control is `button[aria-label="Close"]`. `[data-gallery-price]` stays `hidden` on museum/commission pieces. The page URL stays `/gallery/` (or `/gallery/#tall-case-clock` if that hash was used).
 - **Close lightbox.** Click `Close` or press Escape. `#gallery-lightbox` has `open === false` and `#tall-case-clock` is still on the page. After close, `getByRole('dialog')` may not match; query `#gallery-lightbox`.
-- **Open piece page.** Click the card title. URL is `/gallery/tall-case-clock/`. H1 is `Simon Willard Tall Case Clock Style` (`data-speakable="title"`). HTTP: `curl -sS -D evidence/gallery/piece.headers.txt -o evidence/gallery/piece.html http://127.0.0.1:4318/gallery/tall-case-clock/`. Status `200`. Body contains that H1, `data-speakable="title"`, `Museum collection`, and `Read the related guide`.
+- **Open piece page.** Click the card title. URL is `/gallery/tall-case-clock/`. H1 is `Simon Willard Tall Case Clock Style` (`data-speakable="title"`). HTTP: `curl -sS -D evidence/gallery/piece.headers.txt -o evidence/gallery/piece.html http://127.0.0.1:4318/gallery/tall-case-clock/`. Status `200`. Body contains that H1, `data-speakable="title"`, `Museum collection`, `Commission a similar piece`, `Where to see this piece` (`href="/visit/"`), and `Read the related guide`. Available piece pages (for example `/gallery/highboy-dresser/`) show `Price on request. Ask about the piece and insured shipping.` and primary CTA `Ask for price and shipping date`.
 - **Proof.** Keep `before.html` (`/`) and `after.html` (`/gallery/`). If the lightbox was opened, also save `lightbox.after.png` or `lightbox.after.aria.txt` showing the dialog title. Record feature id `gallery`.
 
 Playwright sketch (localhost only, after launch):
@@ -61,4 +61,4 @@ await dialog.locator('#gallery-lightbox-title').waitFor();
 - `Read more` is always rendered as a `<details>` summary (copy is lowercase `more`). There is no `Read Less` control.
 - Status labels use Tailwind `uppercase`. The HTML text node is `Museum collection` / `Available` / `Commission only`; Playwright `innerText` is `MUSEUM COLLECTION` / `AVAILABLE` / `COMMISSION ONLY`. Assert `textContent` or match case-insensitively.
 - Trailing slashes are required on this site (`trailingSlash: 'always'`). Assert `/gallery/` and `/gallery/tall-case-clock/` rather than slashless paths.
-- Inquire/Commission CTAs on a card go to `/contact/?subject=…&piece=…` for available/museum pieces and `/commissions/?piece=…` for commission-only pieces. Do not POST those forms as gallery proof.
+- Card CTAs: available → `Inquire` → `/contact/?subject=collection&piece=…`; museum → `Commission a similar piece` → `/commissions/?piece=…`; commission-only → `Commission` → `/commissions/?piece=…`. Do not POST those forms as gallery proof.
