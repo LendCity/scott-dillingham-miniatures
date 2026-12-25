@@ -11,77 +11,28 @@ coverImage: "/images/blog/understanding-dollhouse-scales.webp"
 imageAlt: "Two tiny wooden chairs of different sizes, one with a wood seat and one with a rush seat"
 ---
 
+import ArticleTable from "@/components/elements/article-table.astro";
+
 **Best scale for dollhouse building — short answer:** Choose **1:12** (1 inch = 1 foot) when you want fine joinery, intricate detail, and the widest selection of furniture and accessories. Choose **1:24** (½ inch = 1 foot) when you need a full multi-room dollhouse in a small footprint. Most serious builders start at 1:12; switch to 1:24 only when space forces it.
 
 <button type="button" data-print-scale-reference hidden class="not-prose rounded-full border px-4 py-2 text-sm font-medium hover:underline">Print scale chart</button>
 
-<div id="dollhouse-scale-reference" class="not-prose my-8 overflow-x-auto rounded-2xl border bg-card">
+<div id="dollhouse-scale-reference" class="not-prose my-8 rounded-2xl border bg-card">
   <p class="hidden print:block print:mb-2 print:text-lg print:font-semibold">Scott Dillingham Miniatures · Dollhouse Scale Reference</p>
-  <table class="w-full border-collapse text-left text-sm md:text-base">
-    <caption class="border-b px-4 py-3 text-left text-sm font-semibold md:px-5">
-      1:12 vs 1:24 vs 1:48 Scale Dimensional Conversion Chart (Inches &amp; Millimeters)
-    </caption>
-    <thead>
-      <tr class="border-b bg-muted/50">
-        <th scope="col" class="px-4 py-3 font-semibold md:px-5">Dimension</th>
-        <th scope="col" class="px-4 py-3 font-semibold md:px-5">Real-World</th>
-        <th scope="col" class="px-4 py-3 font-semibold md:px-5">1:12 (1&Prime; = 1&prime;)</th>
-        <th scope="col" class="px-4 py-3 font-semibold md:px-5">1:24 (&frac12;&Prime; = 1&prime;)</th>
-        <th scope="col" class="px-4 py-3 font-semibold md:px-5">1:48 (&frac14;&Prime; = 1&prime;)</th>
-      </tr>
-    </thead>
-    <tbody class="divide-y">
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Interior door height</th>
-        <td class="px-4 py-3 md:px-5">81 in (2,057 mm)</td>
-        <td class="px-4 py-3 font-medium md:px-5">6.75 in (171.5 mm)</td>
-        <td class="px-4 py-3 md:px-5">3.375 in (85.7 mm)</td>
-        <td class="px-4 py-3 md:px-5">1.69 in (42.9 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Ceiling height (8 ft)</th>
-        <td class="px-4 py-3 md:px-5">96 in (2,438 mm)</td>
-        <td class="px-4 py-3 font-medium md:px-5">8.0 in (203.2 mm)</td>
-        <td class="px-4 py-3 md:px-5">4.0 in (101.6 mm)</td>
-        <td class="px-4 py-3 md:px-5">2.0 in (50.8 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Room dimensions (12 &times; 16 ft)</th>
-        <td class="px-4 py-3 md:px-5">144 &times; 192 in</td>
-        <td class="px-4 py-3 font-medium md:px-5">12 &times; 16 in (305 &times; 406 mm)</td>
-        <td class="px-4 py-3 md:px-5">6 &times; 8 in (152 &times; 203 mm)</td>
-        <td class="px-4 py-3 md:px-5">3 &times; 4 in (76 &times; 102 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Dining table height</th>
-        <td class="px-4 py-3 md:px-5">30 in (762 mm)</td>
-        <td class="px-4 py-3 font-medium md:px-5">2.5 in (63.5 mm)</td>
-        <td class="px-4 py-3 md:px-5">1.25 in (31.8 mm)</td>
-        <td class="px-4 py-3 md:px-5">0.625 in (15.9 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Dining chair overall height</th>
-        <td class="px-4 py-3 md:px-5">36 in (914 mm)</td>
-        <td class="px-4 py-3 font-medium md:px-5">3.0 in (76.2 mm)</td>
-        <td class="px-4 py-3 md:px-5">1.5 in (38.1 mm)</td>
-        <td class="px-4 py-3 md:px-5">0.75 in (19.1 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Chair seat height</th>
-        <td class="px-4 py-3 md:px-5">18 in (457 mm)</td>
-        <td class="px-4 py-3 font-medium md:px-5">1.5 in (38.1 mm)</td>
-        <td class="px-4 py-3 md:px-5">0.75 in (19.1 mm)</td>
-        <td class="px-4 py-3 md:px-5">0.375 in (9.5 mm)</td>
-      </tr>
-      <tr>
-        <th scope="row" class="px-4 py-3 font-medium md:px-5">Best suited for</th>
-        <td class="px-4 py-3 md:px-5">Full-size reference</td>
-        <td class="px-4 py-3 font-medium md:px-5">Hand-cut joinery &amp; heirloom furniture</td>
-        <td class="px-4 py-3 md:px-5">Compact multi-room houses</td>
-        <td class="px-4 py-3 md:px-5">Architectural dioramas</td>
-      </tr>
-    </tbody>
-  </table>
+  <ArticleTable
+    caption="1:12 vs 1:24 vs 1:48 Scale Dimensional Conversion Chart (Inches &amp; Millimeters)"
+    mobile="pairs"
+    headings={["Dimension", "Real-World", "1:12 (1″ = 1′)", "1:24 (½″ = 1′)", "1:48 (¼″ = 1′)"]}
+    rows={[
+      ["Interior door height", "81 in (2,057 mm)", "6.75 in (171.5 mm)", "3.375 in (85.7 mm)", "1.69 in (42.9 mm)"],
+      ["Ceiling height (8 ft)", "96 in (2,438 mm)", "8.0 in (203.2 mm)", "4.0 in (101.6 mm)", "2.0 in (50.8 mm)"],
+      ["Room dimensions (12 × 16 ft)", "144 × 192 in", "12 × 16 in (305 × 406 mm)", "6 × 8 in (152 × 203 mm)", "3 × 4 in (76 × 102 mm)"],
+      ["Dining table height", "30 in (762 mm)", "2.5 in (63.5 mm)", "1.25 in (31.8 mm)", "0.625 in (15.9 mm)"],
+      ["Dining chair overall height", "36 in (914 mm)", "3.0 in (76.2 mm)", "1.5 in (38.1 mm)", "0.75 in (19.1 mm)"],
+      ["Chair seat height", "18 in (457 mm)", "1.5 in (38.1 mm)", "0.75 in (19.1 mm)", "0.375 in (9.5 mm)"],
+      ["Best suited for", "Full-size reference", "Hand-cut joinery & heirloom furniture", "Compact multi-room houses", "Architectural dioramas"],
+    ]}
+  />
   <p class="border-t px-4 py-3 text-sm md:px-5">Divide the real measurement by 12, 24, or 48. The chart gives planning dimensions. Measure the actual piece and the space it needs before buying or cutting.</p>
 </div>
 
@@ -96,7 +47,7 @@ I work primarily in 1/12 scale, but I have built pieces at other scales as well.
 A 12-by-16-foot dining room takes up 12 by 16 inches at 1:12 and 6 by 8 inches at 1:24, before you add the walls. The 1:24 version uses a quarter of the interior floor area. A full-size 30-inch table would stand 2½ inches high at 1:12 or 1¼ inches high at 1:24. Use those figures to sketch the room, then check the actual tabletop footprint and allow space for chairs to pull out.
 
 <figure class="max-w-xl">
-  <img src="/images/gallery/shaker-d-ring-table.webp" width="907" height="538" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" alt="Cherry miniature dining table with rounded ends and tapered legs, shown with its extension leaves fitted">
+  <img src="/images/gallery/shaker-d-ring-table.webp" width="907" height="538" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" alt="Cherry miniature dining table with rounded ends and tapered legs, shown with its extension leaves fitted" />
   <figcaption>My <a href="/gallery/shaker-d-ring-table/">1:12 Shaker D-ring table</a> has removable extension leaves. Check the tabletop footprint both with and without the leaves when planning a dining room around an extension table.</figcaption>
 </figure>
 

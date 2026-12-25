@@ -10,6 +10,8 @@ coverImage: "/images/blog/scaling-down-plans.webp"
 imageAlt: "Desk lamp lighting architectural drawings, a small chair model, and a blue case"
 ---
 
+import ArticleTable from "@/components/elements/article-table.astro";
+
 Every piece of miniature furniture I build begins with a full-size original. Sometimes it is a specific antique I have studied in a museum. Sometimes it is a design from a woodworking book or a measured drawing in a magazine. The challenge is always the same: how do you take something designed for the real world and translate it faithfully into [1/12 scale](/blog/complete-guide-1-12-scale-miniature-furniture/)?
 
 The math is simple. The art is not. If scaling down furniture plans were merely a matter of dividing every dimension by twelve, this post would be two paragraphs long. But the human eye perceives proportion, weight, and detail differently at small scales, and a truly convincing miniature requires deliberate adjustments that go beyond arithmetic.
@@ -38,14 +40,19 @@ The core conversion is straightforward. For 1/12 scale, divide every real-world 
 
 **Example: A Shaker Dining Table**
 
-| Dimension | Full Size | 1/12 Scale |
-|-----------|-----------|------------|
-| Height | 30 inches | 2.5 inches |
-| Top length | 72 inches | 6 inches |
-| Top width | 36 inches | 3 inches |
-| Leg cross section | 2.5 x 2.5 inches | 0.208 x 0.208 inches |
-| Apron height | 5 inches | 0.417 inches |
-| Top thickness | 1 inch | 0.083 inches |
+<ArticleTable
+  label="Shaker dining table measurements at full size and 1/12 scale"
+  mobile="compact"
+  headings={["Dimension", "Full Size", "1/12 Scale"]}
+  rows={[
+    ["Height", "30 inches", "2.5 inches"],
+    ["Top length", "72 inches", "6 inches"],
+    ["Top width", "36 inches", "3 inches"],
+    ["Leg cross section", "2.5 x 2.5 inches", "0.208 x 0.208 inches"],
+    ["Apron height", "5 inches", "0.417 inches"],
+    ["Top thickness", "1 inch", "0.083 inches"],
+  ]}
+/>
 
 I recommend doing all conversions in decimal inches and fractions. Working in fractions of an inch often gives you cleaner numbers to work with at miniature scale, and most precision measuring tools are calibrated in fine increments.
 

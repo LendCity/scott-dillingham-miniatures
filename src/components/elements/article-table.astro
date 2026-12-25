@@ -1,0 +1,156 @@
+---
+interface Props {
+  headings: string[];
+  rows: string[][];
+  caption?: string;
+  label?: string;
+  mobile: 'compact' | 'stacked' | 'pairs';
+}
+
+const { headings, rows, caption, label, mobile } = Astro.props;
+if (rows.some((row) => row.length !== headings.length)) {
+  throw new Error(
+    'Every article table row must have a value for each heading.',
+  );
+}
+---
+
+<!-- Keep table semantics in browsers that infer roles from CSS display. -->
+<table
+  role="table"
+  aria-label={label}
+  class:list={[
+    'not-prose text-foreground w-full text-left text-sm leading-relaxed md:text-base print:text-black print:bg-white',
+    { 'my-8': !caption, reflow: mobile !== 'compact' },
+    mobile,
+  ]}
+>
+  {caption && <caption class="border-b px-4 py-3 text-left font-semibold">
+    {caption}
+  </caption>}
+  <thead role="rowgroup">
+    <tr role="row" class="bg-secondary border-b print:bg-white">
+      {headings.map((heading) => <th role="columnheader" scope="col">
+        {heading}
+      </th>)}
+    </tr>
+  </thead>
+  <tbody role="rowgroup" class="divide-y">
+    {rows.map(([name, ...values]) => <tr role="row">
+      <th role="rowheader" scope="row">{name}</th>
+      {values.map((value, i) => <td role="cell">
+        {mobile !== 'compact' && <span aria-hidden="true"
+          >{headings[i + 1]}</span
+        >}
+        {value}
+      </td>)}
+    </tr>)}
+  </tbody>
+</table>
+
+<style>
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  td span {
+    display: none;
+  }
+
+  .pairs td {
+    text-wrap: balance;
+  }
+
+  @media screen {
+    .pairs {
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      padding-inline: clamp(0.5rem, 2vw - 0.5rem, 1rem);
+    }
+
+    /* Measure available article space, including enlarged text. Print stays tabular. */
+    @container article (width < 45rem) {
+      .compact :is(th, td) {
+        overflow-wrap: anywhere;
+        padding: 0.65rem clamp(0.25rem, 1.35vw, 0.625rem);
+      }
+
+      table.reflow,
+      caption,
+      .reflow tbody {
+        display: block;
+      }
+
+      .reflow thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .reflow tbody > tr {
+        display: grid;
+        padding-block: 0.25rem 0.75rem;
+      }
+
+      .pairs tbody tr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reflow tbody th {
+        grid-column: 1 / -1;
+        overflow-wrap: anywhere;
+        padding-block: 0.75rem 0.375rem;
+        font-size: 1rem;
+      }
+
+      .reflow tbody td {
+        padding-block: 0.375rem;
+        overflow-wrap: anywhere;
+      }
+
+      td span {
+        display: block;
+        margin-bottom: 0.125rem;
+        color: var(--muted-foreground);
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+
+      .stacked tbody {
+        border-block: 1px solid var(--border);
+      }
+
+      .stacked th,
+      .stacked td {
+        padding-inline: 0;
+      }
+
+      .stacked td {
+        font-size: 0.9375rem;
+      }
+
+      .pairs td {
+        padding-inline: 1rem 0.375rem;
+      }
+    }
+
+    @container article (width < 17rem) {
+      .pairs tbody tr {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>
