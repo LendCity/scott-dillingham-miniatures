@@ -149,6 +149,33 @@ function checkGalleryConst() {
   }
 }
 
+function checkArticleTables() {
+  for (const [slug, columns] of [
+    ['scaling-down-furniture-plans', 3],
+    ['victorian-dollhouse-furniture-guide', 4],
+    ['understanding-dollhouse-scales', 5],
+  ]) {
+    const html = readPage('/blog/' + slug);
+    const table = html.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0] ?? '';
+    const headings = [...table.matchAll(/<th\b[^>]*scope="col"[^>]*>(.*?)<\/th>/gs)];
+    const rows = [...table.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].slice(1);
+    if (headings.length !== columns || !rows.length) fail(slug + ': missing table or headings');
+    for (const [, row] of rows) {
+      const cells = [...row.matchAll(/<td\b[^>]*>(.*?)<\/td>/gs)];
+      if (!row.includes('scope="row"') || cells.length !== columns - 1) fail(slug + ': incomplete row');
+      if (columns <= 3) continue;
+      cells.forEach(([, cell], i) => {
+        const label = cell.match(/<span\b[^>]*aria-hidden="true"[^>]*>(.*?)<\/span>/s)?.[1];
+        if (!label || label !== headings[i + 1]?.[1]) fail(slug + ': mobile label does not match column');
+      });
+    }
+    if (slug === 'understanding-dollhouse-scales' &&
+      (!html.includes('data-print-scale-reference') || !html.includes('id="dollhouse-scale-reference"'))) {
+      fail(slug + ': missing scale chart print controls');
+    }
+  }
+}
+
 function checkRedirects() {
   const file = join(root, 'public/_redirects');
   if (!existsSync(file)) {
@@ -378,6 +405,7 @@ checkGalleryConst();
 checkRedirects();
 
 if (distDir) {
+  checkArticleTables();
   checkHtml('home', readPage('/'), { maxTitle: 65, maxDesc: 160, forbid: ['ClientRouter'] });
   checkHtml('gallery', readPage('/gallery'), { maxTitle: 70, maxDesc: 170 });
   checkHtml('about', readPage('/about'), { maxTitle: 70, maxDesc: 170 });
