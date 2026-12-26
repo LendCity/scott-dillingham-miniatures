@@ -270,3 +270,29 @@ const webPageSchema = {
 )}
 
 <link rel="preload" href="/fonts/Sora-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+<script>
+  import { isProductionSite, sentryOptions } from '@/lib/sentry';
+
+  if (import.meta.env.PROD && isProductionSite(location.origin)) {
+    void import('@sentry/browser')
+      .then((sdk) => {
+        const { init, globalHandlersIntegration, dedupeIntegration, eventFiltersIntegration } = sdk;
+        init({
+          ...sentryOptions('browser'),
+          transportOptions: {
+            fetchOptions: { referrerPolicy: 'no-referrer', credentials: 'omit' },
+          },
+          denyUrls: [/^(?:chrome|moz|safari(?:-web)?)-extension:\/\//i],
+          defaultIntegrations: [
+            globalHandlersIntegration(),
+            dedupeIntegration(),
+            eventFiltersIntegration(),
+          ],
+        });
+      })
+      .catch(() => {
+        // A blocked monitoring bundle must not affect the page.
+      });
+  }
+</script>
