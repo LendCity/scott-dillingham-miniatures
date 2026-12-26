@@ -4,7 +4,7 @@ Blog is the workshop journal. A visitor lists articles at `/blog/`, filters them
 
 ## Sub-features
 
-- `blog-index` lists every `src/content/blog/*.md` card under `Miniature Furniture Guides & Woodworking Journal`. Each cover caption is `Illustration — not a photograph of this workshop.`
+- `blog-index` lists every `src/content/blog/*.{md,mdx}` card under `Miniature Furniture Guides & Woodworking Journal`. Each cover caption is `Illustration — not a photograph of this workshop.`
 - `blog-search` filters titles and descriptions through `Search articles...`.
 - `blog-tag` filters by a tag chip (for example `1/12 scale`).
 - `blog-empty` shows `No articles found.` when no cards match.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { execSync, spawn } from 'node:child_process';
+import { execFileSync, execSync, spawn } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -97,6 +97,11 @@ function pidAlive(pid) {
 
 function cmdlineOf(pid) {
   try {
+    if (process.platform === 'darwin') {
+      return execFileSync('ps', ['-ww', '-p', String(pid), '-o', 'command='], {
+        encoding: 'utf8',
+      }).trim();
+    }
     return readFileSync(`/proc/${pid}/cmdline`, 'utf8').replace(/\0/g, ' ').trim();
   } catch {
     return '';
@@ -256,6 +261,7 @@ async function cmdLaunch(opts) {
       cwd: repoRoot,
       env: {
         ...process.env,
+        ASTRO_DEV_BACKGROUND: '0',
         ASTRO_TELEMETRY_DISABLED: '1',
         BROWSER: 'none',
       },
@@ -504,7 +510,7 @@ async function cmdBrowserStart(opts) {
     width,
     height,
     deviceScaleFactor: 1,
-    mobile: width < 768,
+    mobile: width < 1024,
   });
   cdp.close();
   print({ ok: true, reused: false, chromePid: child.pid, cdpPort, width, height });
