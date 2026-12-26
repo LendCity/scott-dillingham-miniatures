@@ -63,7 +63,7 @@ const PAGE_LASTMOD = {
   '/commissions': '2026-12-25',
   '/visit': '2026-10-01',
   '/image-license': '2026-08-31',
-  '/privacy-policy': '2026-12-25',
+  '/privacy-policy': '2026-12-26',
   '/terms-of-service': '2025-01-14',
 };
 
@@ -142,6 +142,7 @@ export default defineConfig({
 
   vite: {
     define: {
+      __SENTRY_RELEASE_SHA__: JSON.stringify(process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || ''),
       __INQUIRY_BLOG_PATHS__: JSON.stringify(Object.keys(BLOG_LASTMOD).map((path) => `${path}/`)),
     },
     plugins: [tailwindcss()],
