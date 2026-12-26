@@ -5,12 +5,15 @@ on:
   # runs `npm run build && npm run audit:site` then `wrangler deploy`). On
   # push this workflow only waits for that build, then smoke-tests and pings
   # IndexNow. workflow_dispatch is the manual wrangler deploy fallback.
+  # PRs use only the local build and audit, with no release credentials.
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-cloudflare
+  group: deploy-cloudflare${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }}
   # Queue instead of killing a wrangler deploy halfway through.
   cancel-in-progress: false
 
@@ -24,10 +27,14 @@ env:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    name: ${{ github.event_name == 'pull_request' && 'Test, build and audit' || 'deploy' }}
     runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -59,17 +66,19 @@ jobs:
           done
           echo "Timed out waiting for the Workers Build"
           exit 1
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'push'
         run: npm ci --prefer-offline --no-audit --no-fund --legacy-peer-deps
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'push'
+        run: npm test
+      - if: github.event_name != 'push'
         run: npm run build
         env:
           # Repo variable; leave unset to keep the list signup off.
           PUBLIC_LIST_SIGNUP: ${{ vars.PUBLIC_LIST_SIGNUP }}
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'push'
         run: npm run audit:site
       - name: Deploy to Cloudflare Workers
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
@@ -91,6 +100,7 @@ jobs:
             sleep 20
           done
       - name: Smoke test Worker
+        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           base="https://scottdillinghamminiatures.com"
@@ -137,5 +147,6 @@ jobs:
           curl -fsS "https://scottdillinghamminiatures.com/sitemap-0.xml?cb=$(date +%s)" -o dist/client/sitemap-0.xml
 
       - name: Ping IndexNow
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: node scripts/ping-indexnow.mjs
