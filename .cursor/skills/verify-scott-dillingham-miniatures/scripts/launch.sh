@@ -16,25 +16,28 @@ VERIFY_BASE="${VERIFY_BASE:-http://${HOST}:${PORT}}"
 SKILL_DIR="$REPO/.cursor/skills/verify-scott-dillingham-miniatures"
 
 node_ok() {
-  local ver="$1" major rest minor
-  major="${ver%%.*}"
-  rest="${ver#*.}"
-  minor="${rest%%.*}"
-  [ -n "${major:-}" ] && [ "$major" -gt 22 ] 2>/dev/null && return 0
-  [ -n "${major:-}" ] && [ "$major" -eq 22 ] && [ -n "${minor:-}" ] && [ "$minor" -ge 23 ] 2>/dev/null
+  local ver="$1"
+  [[ "$ver" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] || return 1
+  local major="${BASH_REMATCH[1]}" minor="${BASH_REMATCH[2]}" patch="${BASH_REMATCH[3]}"
+  (( major > 22 || (major == 22 && (minor > 23 || (minor == 23 && patch >= 4))) ))
 }
 
 pick_node() {
-  if [[ -n "${VERIFY_NODE:-}" ]]; then
-    if [[ -x "$VERIFY_NODE" ]]; then
-      echo "$VERIFY_NODE"
-      return 0
-    fi
-    echo "launch.sh: VERIFY_NODE is not executable: $VERIFY_NODE" >&2
-    exit 2
-  fi
   local candidate ver
-  for candidate in "$(command -v node || true)" "${HOME}/.local/node22/bin/node" "${HOME}/.local/node-v22.20.0/bin/node"; do
+  if [[ -n "${VERIFY_NODE:-}" ]]; then
+    if [[ ! -x "$VERIFY_NODE" ]]; then
+      echo "launch.sh: VERIFY_NODE is not executable: $VERIFY_NODE" >&2
+      exit 2
+    fi
+    ver="$("$VERIFY_NODE" -p "process.versions.node" 2>/dev/null || true)"
+    if ! node_ok "$ver"; then
+      echo "launch.sh: VERIFY_NODE must be Node.js >= 22.23.4 (got ${ver:-unknown})" >&2
+      exit 2
+    fi
+    echo "$VERIFY_NODE"
+    return 0
+  fi
+  for candidate in "$(command -v node || true)" "${HOME}/.local/node22/bin/node" "${HOME}/.local/node24/bin/node"; do
     [[ -n "$candidate" && -x "$candidate" ]] || continue
     ver="$("$candidate" -p "process.versions.node" 2>/dev/null || true)"
     if node_ok "$ver"; then
@@ -88,6 +91,8 @@ mkdir -p "$SKILL_DIR/evidence"
 : >"$VERIFY_LOG"
 
 cd "$REPO"
+# Keep Astro attached to the process this helper tracks, even inside an agent.
+export ASTRO_DEV_BACKGROUND=0
 set -m
 npm run dev -- --host "$HOST" --port "$PORT" >>"$VERIFY_LOG" 2>&1 &
 LAUNCH_PID=$!

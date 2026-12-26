@@ -13,7 +13,7 @@ Read [features/README.md](features/README.md) before a run. Drive one mapped fea
 
 Assigned bind: `127.0.0.1:4318`. The README's `http://localhost:4321` is the unassigned Astro default. Never use 4321 for this skill.
 
-`scripts/launch.sh` requires Node `>=22.23.4` (Astro 7). It uses PATH `node` when that version is new enough, otherwise `$HOME/.local/node22/bin/node` (then `$HOME/.local/node-v22.20.0/bin/node`). Override with `VERIFY_NODE`. Child `npm run dev` inherits that Node, not a Node 20 on PATH.
+`scripts/launch.sh` requires Node `>=22.23.4` (Astro 7). It uses PATH `node` when that version is new enough, otherwise `$HOME/.local/node22/bin/node` (then `$HOME/.local/node24/bin/node`). An explicit `VERIFY_NODE` must meet the same minimum. Child `npm run dev` inherits that Node, not a Node 20 on PATH.
 
 Two verification instances cannot share 4318. Astro 7 also refuses a second `astro dev` in this checkout on any port. Content is read from this checkout (no disposable data dir). If 4318 is already listening, or if another Astro dev is already running in this checkout, stop and report BLOCKED. Do not kill the occupant. Do not pass `--force`. Do not drive an instance you did not start.
 
