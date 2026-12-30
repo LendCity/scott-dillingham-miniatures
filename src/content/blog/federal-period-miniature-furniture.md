@@ -16,13 +16,20 @@ For the miniaturist, Federal period furniture presents a unique and fascinating 
 
 ## Hepplewhite vs. Sheraton: Understanding the Distinction
 
-While the two names are often used interchangeably, Hepplewhite and Sheraton represent distinct design sensibilities within the Federal period.
+A shield back often suggests Hepplewhite and a rectangular back suggests Sheraton. A silhouette alone can mislead. The Metropolitan Museum of Art’s [Baltimore Federal Furniture](https://resources.metmuseum.org/resources/metpublications/pdf/Baltimore_Federal_Furniture_in_the_American_Wing.pdf#page=9) traces a shield-back chair to a Sheraton drawing and a straight-back chair to a Hepplewhite design. Compare the source drawing, legs and ornament as well as the back.
 
 ### Hepplewhite
 
 George Hepplewhite's "Cabinet-Maker and Upholsterer's Guide," published posthumously in 1788, championed graceful, flowing lines. Hepplewhite furniture is characterized by shield-shaped and oval chair backs, serpentine and bow-front case pieces, delicately tapered legs, and restrained use of inlay. The overall feeling is one of gentle curves contained within a disciplined neoclassical framework.
 
-At 1/12 scale, Hepplewhite pieces are beautiful to build and to look at. A Hepplewhite shield-back chair, with its interlacing splat and tapered front legs, is one of the most elegant forms in the miniature furniture canon. The challenge lies in achieving the delicate proportions. Hepplewhite legs taper to remarkably fine points, and at miniature scale they must be thin enough to read correctly while remaining strong enough not to break during handling.
+Follow the outline of this [1:12 Hepplewhite shield-back chair](/gallery/hepplewhite-shield-back-chair/) from the crest down to the seat. The outside rails draw the shield. The splat, the carved panel inside that frame, leaves narrow openings through which you can see the background.
+
+<figure class="mx-auto max-w-sm">
+  <img src="/images/gallery/hepplewhite-shield-back-chair.webp" alt="Mahogany miniature chair with a pierced shield back and a gray-green seat" width="906" height="1347" loading="lazy" decoding="async" class="mx-auto h-auto max-w-full rounded-xl" />
+  <figcaption>The outer curve meets at a point above the seat. Follow the smaller curves inside it to see how the pattern repeats.</figcaption>
+</figure>
+
+Try tracing just the openings on paper at the size of the chair back. If two openings merge in the drawing, revisit the width of the wood between them before transferring the pattern. The [guide to scaling furniture plans](/blog/scaling-down-furniture-plans/) explains how to check small details at their finished size.
 
 ### Sheraton
 

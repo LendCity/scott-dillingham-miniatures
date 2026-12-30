@@ -10,9 +10,16 @@ coverImage: "/images/blog/shaker-style-miniature.webp"
 imageAlt: "Light-wood rocking chair with a knit cushion beside ceramic vases in a white room"
 ---
 
-There is a paradox at the heart of Shaker furniture that every miniaturist eventually discovers: simplicity is the hardest style to get right. The Shakers, a religious community that flourished in America from the late eighteenth through the nineteenth century, believed that beauty resided in utility, honesty of materials, and perfection of workmanship. Their furniture has no carved ornament, no applied decoration, no inlay, and no unnecessary complexity. Every line is functional. Every surface is clean. And at 1/12 scale, that unadorned purity means there is absolutely nothing to distract the eye from any flaw in your work.
+Compare the width of a bedpost near the floor with its width just below the canopy. On the [1:12 cherry pencil-post bed](/gallery/four-poster-bed/), each of the four octagonal posts tapers toward the canopy. The opening in the headboard gives you another clear shape to compare with the space between the posts.
 
-I have a deep respect for Shaker design, and building Shaker miniatures has taught me more about precision and restraint than any other style. In this article, I want to share the Shaker design philosophy, discuss the classic pieces that define the tradition, and explain why simplicity demands a particular kind of discipline from the miniature maker.
+<figure class="mx-auto max-w-sm">
+  <img src="/images/gallery/four-poster-bed.webp" alt="Cherry pencil-post bed with an open canopy frame and a circular opening in the headboard" width="907" height="907" loading="lazy" decoding="async" class="mx-auto h-auto max-w-full rounded-xl" />
+  <figcaption>Look at the gap between the headboard and the rail below it. The open space helps define the curve of the headboard.</figcaption>
+</figure>
+
+## A matching exercise for four posts
+
+Draw one post at its finished size and mark the base, headboard height and canopy line. Align four paper copies at the base. Compare their widths at each mark. This makes it easier to spot a taper that starts too high even when all four posts have the same length. The [pencil-post bed guide](/blog/building-miniature-four-poster-bed/) follows the construction in more detail.
 
 ## The Shaker Design Philosophy
 
@@ -96,4 +103,4 @@ For painted Shaker pieces, I use acrylic paint thinned to a consistency that all
 
 Building Shaker miniatures has made me a better maker across all styles. The discipline of working without decorative complexity, the focus on perfect proportions and flawless surfaces, and the intimate relationship with the wood itself all sharpen skills that transfer to every other project. When I return to more ornate styles like [Chippendale](/blog/chippendale-miniature-furniture/) or [Victorian](/blog/victorian-dollhouse-furniture-guide/) after a period of Shaker work, I find that my eye is sharper and my standards higher. [Arts and Crafts](/blog/arts-and-crafts-miniature-furniture/) shares the same honesty-of-construction ideal with different joinery vocabulary.
 
-My [cherry Shaker pencil-post bed](/gallery/four-poster-bed/) and [Shaker D-ring table](/gallery/shaker-d-ring-table/) show how tapered legs and posts shape a piece without ornament. If you have another design in mind for your collection, [ask about a Shaker furniture commission](/commissions/).
+For a second study in cherry, compare the rounded ends of the [Shaker D-ring table](/gallery/shaker-d-ring-table/) with the taper of its legs. The [miniature finishing guide](/blog/finishing-techniques-miniature-furniture/) explains how to compare finishes on the same wood. You can also [ask about a Shaker furniture commission](/commissions/).

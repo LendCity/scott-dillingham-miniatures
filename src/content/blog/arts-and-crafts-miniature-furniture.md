@@ -13,7 +13,7 @@ imageAlt: "Arts and Crafts Morris-style armchair with brown leather cushions and
 
 At the turn of the twentieth century, a reaction against industrialization and mass production swept through the design world. The Arts and Crafts movement, which had begun in England with the writings of John Ruskin and the work of William Morris, found its most distinctive American expression in the furniture of Gustav Stickley and his contemporaries. These makers championed honest materials, visible construction, and the dignity of handcraft, producing furniture that celebrated the worker's hand rather than the machine's precision.
 
-For the miniaturist, Arts and Crafts furniture offers a uniquely satisfying challenge. The style depends on exposed joinery, carefully selected wood, and hardware made by hand. It is furniture where the construction is the decoration, where a through-tenon joint or a hand-hammered copper pull is meant to be seen and appreciated. Reproducing this at 1/12 scale means your joinery must be not just structurally sound but visually perfect, because it is on full display.
+A good starting point for a Mission-style miniature is the end of a rail. If the rail passes through the upright, its end becomes a visible part of the design. Decide how far it should project before drawing the cabinet or table at 1:12.
 
 ## The Arts and Crafts Movement: Philosophy and Context
 
@@ -37,13 +37,13 @@ In some cases, I use other fine-grained woods stained to an oak tone when the fi
 
 ### Exposed Joinery as Decoration
 
-This is the defining principle of Arts and Crafts construction. Where earlier furniture makers concealed their joinery behind smooth surfaces and applied decoration, Arts and Crafts makers celebrated it. Through-tenons, with the tenon end visible on the outside of the mortised piece, are perhaps the most characteristic structural element. Keyed tenons, where a wedge or key locks the tenon in place, add both visual interest and structural integrity.
+Look at Gustav Stickley’s [Sideboard Table at the Met](https://www.metmuseum.org/art/collection/search/7509). At the ends, a projecting tenon passes through the upright and a key holds it in place. On the doors, look for the bow-tie outline of a butterfly joint. These are two different details to capture in a miniature drawing.
 
-At 1/12 scale, building visible through-tenons is exacting work. The mortise must be cleanly cut with sharp edges, because any roughness or tear-out is part of the visible surface. The tenon must fit snugly, projecting just slightly beyond the outer surface. I typically leave the tenon about 1/64 inch proud and either chamfer or round the exposed end.
+1. Draw a side view through the upright. Mark the outside face and the end of the tenon separately.
+2. Draw the key across the projecting end. Leave room for wood beyond the key in your sketch.
+3. Compare the drawing with a front view. The projection visible from the side can disappear entirely from the front.
 
-For keyed tenons, I cut a small slot through the projecting tenon and insert a tiny wedge of contrasting wood. The wedge is usually about 5/64 inch long and less than 1/32 inch thick. At this scale, it is a fiddly operation that requires steady hands and good magnification, but the visual payoff is significant. A keyed through-tenon on a miniature table or chair immediately identifies the piece as Arts and Crafts.
-
-I also use exposed pinned mortise-and-tenon joints, where a wooden pin driven through the joint from the outside locks the tenon in place. The pin is typically a tiny dowel of contrasting wood, about 1/64 inch in diameter, driven through a drilled hole and trimmed flush.
+For a practice joint, use the [mortise and tenon guide](/blog/miniature-woodworking-joints/). Compare the visible end with the tucked-away joints on a chair frame.
 
 ### Rectilinear Forms
 
@@ -87,14 +87,12 @@ Bail pulls are formed from copper wire bent to shape and attached through holes 
 
 Stickley's most characteristic finish was fumed oak, achieved by exposing the raw wood to ammonia fumes. The ammonia reacts with the tannins in oak to produce a deep, warm brown tone that penetrates the wood rather than sitting on the surface. The resulting color has a richness and depth that stains cannot quite match.
 
-At miniature scale, I sometimes fume actual oak pieces by placing them in a sealed container with a dish of household ammonia. The process takes several hours to a day, depending on the depth of color desired. The results are excellent, and the fumed color responds beautifully to a clear finish of shellac or oil.
-
-When working with substitute woods, I achieve a similar tone using a combination of dilute iron acetate solution, which reacts with tannins to darken the wood, followed by thin coats of amber shellac. The goal is a warm, brownish-amber tone that glows from within rather than a flat surface stain.
+For a color study, set aside two offcuts from the same board. Keep one bare and test a compatible wood stain and topcoat on the other, following the product directions. Compare the samples under the room lighting. Can you still pick out the ray fleck from the distance at which you will see the finished piece? See the [miniature finishing guide](/blog/finishing-techniques-miniature-furniture/) for sample preparation.
 
 ## Arts and Crafts in the Broader Context
 
 The Arts and Crafts movement occupies a fascinating position in furniture history. It looked backward to medieval ideals of handcraft while simultaneously anticipating the modern movement's emphasis on function, honesty of materials, and integration of design with daily life. For the miniaturist, it bridges the gap between the elaborate period styles of the eighteenth century and the streamlined forms of the twentieth.
 
-Building Arts and Crafts miniatures alongside pieces from other traditions, such as [Shaker](/blog/shaker-style-miniature-furniture/) work, which shares the commitment to simplicity and honest construction, creates a collection that tells a meaningful story about the evolution of American craft ideals. For ornate eighteenth-century contrast, see [Chippendale](/blog/chippendale-miniature-furniture/) and [Victorian](/blog/victorian-dollhouse-furniture-guide/).
+Building Arts and Crafts miniatures alongside pieces from other traditions, such as [Shaker](/blog/shaker-style-miniature-furniture/) work, which shares the commitment to simplicity and honest construction, creates a collection that tells a meaningful story about the evolution of American craft ideals. Compare the carving on [Chippendale furniture](/blog/chippendale-miniature-furniture/) with the later [Victorian revival styles](/blog/victorian-dollhouse-furniture-guide/).
 
-Visit my [gallery](/gallery/) to see examples of Arts and Crafts miniatures and other period pieces. If you have questions about techniques, materials, or commissions, please reach out through my [contact page](/contact/). The Arts and Crafts tradition, with its emphasis on the handmade and the authentic, feels especially relevant in an age of mass production, and I find great satisfaction in keeping its spirit alive at 1/12 scale.
+For a different approach to a chair frame, compare the sweep of the arms on the [Maloof-style rocking chair](/gallery/maloof-rocking-chair/) with the straight lines of a Morris chair. [Contact the studio](/contact/) to discuss a commission.

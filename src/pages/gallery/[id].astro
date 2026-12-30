@@ -26,6 +26,7 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const status = GALLERY_STATUS[item.availability];
+const isShieldBack = item.id === 'hepplewhite-shield-back-chair';
 const inquireHref = galleryContactHref(item.availability, item.id);
 const relatedHref = item.relatedPost
   ? item.relatedPost.endsWith('/')
@@ -74,7 +75,9 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
 
 <DefaultLayout
   title={item.seoTitle}
-  description={metaDescription}
+  description={isShieldBack
+    ? 'Study the pierced mahogany splat, tapered legs and upholstered seat of Scott Dillingham’s 1:12 Hepplewhite chair in the KSB Miniatures Collection.'
+    : metaDescription}
   image={primaryImage}
   imageWidth={primaryImageSize?.width}
   imageHeight={primaryImageSize?.height}
@@ -170,6 +173,28 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
       />
     </section>
 
+    {isShieldBack && (
+      <section aria-labelledby="chair-back" class="space-y-3">
+        <h2 id="chair-back" class="text-2xl font-semibold">How the shield back takes shape</h2>
+        <p class="text-muted-foreground leading-8">
+          Start at the high point of the back. The mahogany frame dips on each side
+          before turning down toward the seat. Inside that outline, the pierced
+          splat divides the open space into a series of tall, narrow shapes.
+          Follow them down to the point where the carving gathers above the upholstery.
+        </p>
+        <p class="text-muted-foreground leading-8">
+          Compare the back with the{' '}
+          <a href="/gallery/moser-continuous-arm-chair/" class="text-primary underline underline-offset-2">continuous-arm chair</a>.
+          Both chairs are 1:12 scale. On the continuous-arm chair, individual
+          spindles rise from the seat to a curved rail. On this chair, the carving
+          sits inside a separate shield-shaped frame.
+        </p>
+        <a href={primaryImage} class="text-primary inline-block underline underline-offset-2">
+          Open the full-size chair photograph
+        </a>
+      </section>
+    )}
+
     <div class="flex flex-wrap items-center gap-4">
       <a
         href={inquireHref}
@@ -180,7 +205,7 @@ const primaryImageSize = GALLERY_IMAGE_SIZES[primaryImage];
       {
         relatedHref && (
           <a href={relatedHref} class="text-muted-foreground text-sm font-medium underline underline-offset-2">
-            Read the related guide
+            {isShieldBack ? 'Compare Hepplewhite and Sheraton furniture' : 'Read the related guide'}
           </a>
         )
       }

@@ -24,7 +24,7 @@ The first decision every new collector should make is choosing a focus. Without 
 
 ### Collecting by Period
 
-Many collectors choose a specific furniture period and build their collection around it. Popular periods include Queen Anne (1702-1760), Chippendale (1750-1790), Federal (1780-1820), Shaker (1780-1860), and Victorian (1837-1901). Focusing on a period lets you develop deep knowledge about construction methods, wood choices, and design details from that era.
+The [history of miniature furniture](/blog/history-miniature-furniture-royal-courts-modern/) explains how to distinguish the age of a design from the date a miniature was made. Many collectors choose a specific furniture period and build their collection around it. Popular periods include Queen Anne (1702-1760), Chippendale (1750-1790), Federal (1780-1820), Shaker (1780-1860), and Victorian (1837-1901). Focusing on a period lets you develop deep knowledge about construction methods, wood choices, and design details from that era.
 
 ### Collecting by Room
 
@@ -48,7 +48,7 @@ The first indicator of quality is the material. Fine miniature furniture is buil
 
 ### Joinery
 
-Real joinery is the hallmark of quality miniature work. Look for hand-cut dovetails on drawer boxes, mortise and tenon joints on chair frames, and properly fitted doors that swing on tiny hinges. Glue-and-butt joints, visible glue lines, and tabs suggest kit construction rather than scratch-built craftsmanship.
+The [guide to assessing miniature furniture](/blog/museum-quality-miniatures-what-sets-them-apart/) separates visible details from information you need to ask the maker for. Look for hand-cut dovetails on drawer boxes, mortise and tenon joints on chair frames, and properly fitted doors that swing on tiny hinges. Glue-and-butt joints, visible glue lines, and tabs suggest kit construction rather than scratch-built craftsmanship.
 
 ### Finish
 
