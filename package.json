@@ -64,6 +64,12 @@
     "wrangler": "^4.176.1"
   },
   "overrides": {
+    "@cloudflare/vite-plugin@1.72.4": {
+      "ws": "8.23.4"
+    },
+    "miniflare@5.20261217.0": {
+      "ws": "8.23.4"
+    },
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     },
