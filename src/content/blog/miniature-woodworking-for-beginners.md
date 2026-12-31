@@ -39,6 +39,8 @@ Before you buy tools or wood, decide which dollhouse scale you are building for.
 
 You do not need to invest heavily to get started. In fact, I recommend buying only what you need for your first project and expanding your toolkit as your skills grow. I have a comprehensive breakdown in my [essential tools guide](/blog/essential-miniature-woodworking-tools/), but here is the starter set I recommend for absolute beginners.
 
+Before cutting the first part, use the [miniature woodworking safety checklist](/blog/miniature-woodworking-safety-guide/) to plan where the clamps and your hands will go.
+
 ### Cutting Tools
 
 - **Jeweler's saw with fine blades**: This will be your primary cutting tool. Look for a saw frame that accepts blades with a depth of at least three inches. Start with 2/0 or 3/0 blades, which are fine enough for detailed work but forgiving enough for a beginner.
@@ -127,7 +129,7 @@ Take photographs of each project at different stages. Note what worked and what 
 
 ### Study Other Makers' Work
 
-Visit miniature shows, follow miniaturists online, and study the finished pieces. In my [Shaker D-ring table](/gallery/shaker-d-ring-table/), look at how the legs taper and how the rounded ends relate to the length of the top. Those proportions are worth studying before you draw your own small table.
+Visit [miniature shows](/blog/miniature-furniture-exhibitions-shows/), follow miniaturists online, and study the finished pieces. In my [Shaker D-ring table](/gallery/shaker-d-ring-table/), look at how the legs taper and how the rounded ends relate to the length of the top. Those proportions are worth studying before you draw your own small table.
 
 ## Where to Go From Here
 

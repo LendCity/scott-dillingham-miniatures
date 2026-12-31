@@ -10,13 +10,18 @@ coverImage: "/images/blog/miniature-woodworking-joints.webp"
 imageAlt: "Close-up of light hardwood pieces cut for a finger or box joint before assembly"
 ---
 
-There is a moment in every miniature woodworking journey when you look at a butt-jointed piece and think: I want real joinery. Not glued surfaces meeting at right angles, but actual mechanical connections, the kind that would hold even without adhesive. That ambition is what separates miniature furniture from miniature models, and it is one of the most rewarding skills you can develop at the bench.
+Choose the joint by looking at what has to move. The [walnut highboy](/gallery/highboy-dresser/) has dovetailed drawers. The drawers slide, but each drawer box needs to stay square. In the [Shaker D-ring table](/gallery/shaker-d-ring-table/), the maple sliding dovetails themselves guide the movement as the table extends.
 
-Cutting dovetails and mortise and tenon joints at [1/12 scale](/blog/complete-guide-1-12-scale-miniature-furniture/) is demanding work. The tolerances are extreme, the parts are tiny, and the margin for error is measured in fractions of an inch. But with the right tools, the right technique, and a willingness to practice, it is absolutely achievable. I cut miniature joints on nearly every piece that leaves my workshop, and in this post I will share the methods that work for me.
+## Three joints to look for at 1:12 scale
 
-## Why Bother With Real Joinery at Miniature Scale?
+A third example is the [Hepplewhite chair](/gallery/hepplewhite-shield-back-chair/). Its frame uses mortise-and-tenon joints. The pierced back draws the eye, but it tells you little about the concealed joints. A maker’s description can confirm what the photograph leaves hidden.
 
-Before we get into technique, it is worth addressing this question honestly. Glue alone is strong enough to hold most miniature furniture together. A well-glued butt joint on a piece this small will never fail under normal handling. So why go through the trouble of cutting real joints?
+<figure class="mx-auto max-w-sm">
+  <img src="/images/gallery/shaker-d-ring-table.webp" alt="Cherry dining table with rounded ends and tapered legs" width="907" height="538" loading="lazy" decoding="async" class="mx-auto h-auto max-w-full rounded-xl" />
+  <figcaption>The table takes two removable leaves. The maker identifies maple sliding dovetails as the guides for the leaves.</figcaption>
+</figure>
+
+When [drawing a plan at 1:12 scale](/blog/scaling-down-furniture-plans/), mark which parts should slide and which should stay fixed. A tight dry fit means something different for a drawer corner and a sliding guide.
 
 ### Authenticity
 
@@ -40,7 +45,7 @@ A dovetail joint consists of trapezoidal pins on one board that interlock with c
 
 ### Proportional Adjustments
 
-As I discuss in my post on [scaling down furniture plans](/blog/scaling-down-furniture-plans/), you cannot simply divide full-size dovetail dimensions by twelve and expect good results. A full-size drawer with seven dovetails might have pins that are 3/16 inch wide at 1/12 scale, which is cutting on the edge of what is mechanically feasible. I generally reduce the number of dovetails and slightly increase the pin width to maintain structural integrity and visual clarity.
+Check the arithmetic before choosing a pin layout. A full-size pin 3/16 inch wide becomes 1/64 inch at 1:12. Draw the row at the finished size and compare it with the width of the tools you have. Try fewer, wider pins on a practice corner if the first layout leaves too little room to clear the waste.
 
 A miniature drawer might have three dovetails where the full-size version had six. Each dovetail is proportionally a bit larger than mathematical scaling would dictate, but the overall impression reads as a properly dovetailed drawer.
 
@@ -101,7 +106,7 @@ There are two approaches to cutting mortises at this scale, and I use both depen
 
 **Drilling and Chiseling**
 
-For mortises wider than about 1/16 inch, I drill a series of closely spaced holes using a pin vise and micro drill bits, then clean up the sides and ends with a flat micro chisel. The drill removes most of the waste, and the chisel squares everything up. This is the safer method for beginners because the drill establishes the depth and prevents the chisel from splitting the wood.
+One method is to drill a series of closely spaced holes with a pin vise and micro drill bits, then square up the sides and ends with a flat micro chisel. Review [how to hold small work safely](/blog/miniature-woodworking-safety-guide/) before paring the sides.
 
 **Chisel Only**
 

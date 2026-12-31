@@ -10,11 +10,22 @@ coverImage: "/images/blog/finishing-techniques.webp"
 imageAlt: "Hands rubbing a white finishing pad across a small wooden board beside bottles of oil and shellac"
 ---
 
-A beautifully constructed piece of miniature furniture can be ruined in seconds by a careless finish. Conversely, a thoughtful finish can elevate even a simple piece into something that glows with the warmth and depth of a real antique. Finishing is where many miniaturists struggle, and it is where I spend a disproportionate amount of my time. The results justify the effort.
+Compare the [cherry D-ring table](/gallery/shaker-d-ring-table/) and the [rosewood rocking chair](/gallery/maloof-rocking-chair/). Both have an oil finish. The table gives you a broad, flat surface to study under side lighting. On the rocker, follow the reflection along the curved arm. A photograph can show the sheen, but the catalog is what tells you the type of finish.
 
 Finishing at [1/12 scale](/blog/complete-guide-1-12-scale-miniature-furniture/) presents challenges that full-size woodworkers never face. Every coat of finish adds thickness. On a full-size table, that thickness is negligible. On a miniature table, a coat that is a fraction too heavy can soften carved details, fill fine grain texture, and make the piece look dipped in plastic. The goal is always the thinnest possible film that still provides protection and visual depth.
 
-## Surface Preparation: The Foundation of Every Good Finish
+## Make a finish sample with an edge
+
+<figure class="mx-auto max-w-sm">
+  <img src="/images/gallery/moser-continuous-arm-chair.webp" alt="Ash and cherry chair with a curved arm above slender spindles" width="906" height="1358" loading="lazy" decoding="async" class="mx-auto h-auto max-w-full rounded-xl" />
+  <figcaption>The oil-finished continuous-arm chair pairs two woods. Compare the curved rail with the spindles beneath it.</figcaption>
+</figure>
+
+Use an offcut from each wood in the project. Include an edge and a patch of end grain on each sample. Label the backs with the product and coat count. Keep one matching piece unfinished for comparison.
+
+After the finish cures according to the label, turn the samples under the same lamp. Does the end grain darken more than the face? Is there a ridge along the lower edge? Can you still see a fine line cut into the sample? Adjust the test piece before committing to a whole set of [miniature furniture parts](/blog/scaling-down-furniture-plans/).
+
+## Surface Preparation
 
 No finish, no matter how skillfully applied, can compensate for poor surface preparation. At miniature scale, preparation demands even more attention than it does at full size.
 
@@ -90,13 +101,11 @@ For pieces where French polish is impractical, or where a more durable finish is
 
 ### Spray Application
 
-At miniature scale, brush-applied lacquer almost always produces a finish that is too thick and shows brush strokes. An airbrush is the solution. Set to low pressure, about 15 to 20 PSI, and use a fine needle. Thin the lacquer more than the manufacturer recommends. You want to apply a mist coat that barely wets the surface.
-
-Apply three to five thin coats, sanding lightly between coats with 400 grit sandpaper once each coat has dried completely. The goal is a smooth, even film built up from multiple gossamer layers.
+Check whether the product is approved for spray application. Follow the manufacturer’s instructions for equipment, compatible thinner, dilution, coat intervals and curing. [OSHA’s guidance on finishing](https://www.osha.gov/etools/woodworking/finishing-chemicals/hazards-solutions) calls for a spray booth or a separate ventilated spray area. If your workspace cannot meet the requirements, choose a product intended for application by hand and follow its safety instructions.
 
 ### Rubbing Out
 
-After the final lacquer coat has cured for at least 48 hours, rub the surface with 0000 steel wool followed by a paste wax. This removes the plastic-like sheen of raw lacquer and replaces it with a soft, warm luster that looks appropriate on furniture.
+Check the product’s full cure time before rubbing out the finish. Try the abrasive on a sample and inspect it in side light. On a miniature, an abrasive can cut through the film quickly at an edge.
 
 ## Wax Finishing
 
@@ -114,7 +123,7 @@ Wax is ideal for pieces intended to replicate country or rustic furniture styles
 
 ## Oil Finishes
 
-Tung oil, Danish oil, and other penetrating oil finishes have a place in miniature finishing. They enhance grain and color without building a surface film. The challenge at miniature scale is controlling the amount applied. A single drop of oil spread across a tabletop can be too much. Apply with a micro brush or a piece of cloth wrapped around a toothpick, and wipe away all excess immediately.
+On a narrow part, such as a chair spindle, look for excess finish where it meets the rail. Check the label for application, wiping and curing instructions. Follow the manufacturer’s fire precautions for oily cloths and disposal.
 
 ## Finishing Safety
 

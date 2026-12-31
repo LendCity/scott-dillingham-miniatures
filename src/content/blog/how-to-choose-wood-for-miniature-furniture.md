@@ -131,14 +131,14 @@ Store your miniature lumber in a stable environment. Small pieces are especially
 
 Part of creating convincing miniature furniture is using wood species that are historically appropriate for the style you are reproducing.
 
-- **Queen Anne and Chippendale**: Walnut, mahogany, cherry
-- **Federal and Hepplewhite**: Mahogany, satinwood inlays
-- **Shaker**: Cherry, maple, pine (in this case, the simplicity of the design compensates for pine's grain issues)
-- **Victorian**: Walnut, mahogany, rosewood
-- **Arts and Crafts**: Quarter-sawn oak (difficult at miniature scale; cherry stained dark is a common substitute)
+- **Queen Anne and [Chippendale](/blog/chippendale-miniature-furniture/)**: Walnut, mahogany, cherry
+- **[Federal and Hepplewhite](/blog/federal-period-miniature-furniture/)**: Mahogany, satinwood inlays
+- **[Shaker](/blog/shaker-style-miniature-furniture/)**: Cherry, maple, pine (in this case, the simplicity of the design compensates for pine's grain issues)
+- **[Victorian](/blog/victorian-dollhouse-furniture-guide/)**: Walnut, mahogany, rosewood
+- **[Arts and Crafts](/blog/arts-and-crafts-miniature-furniture/)**: Quarter-sawn oak (difficult at miniature scale; cherry stained dark is a common substitute)
 - **Mid-Century Modern**: Walnut, teak (select tight-grained pieces)
 
-Compare the grain on my [black walnut Queen Anne highboy](/gallery/highboy-dresser/) with the quieter surfaces on my [cherry Shaker pencil-post bed](/gallery/four-poster-bed/). Both are 1:12 scale, and each wood suits a different set of details. If you would like to discuss the wood for a specific piece, you can [start a commission inquiry](/commissions/).
+Compare the grain on my [black walnut Queen Anne highboy](/gallery/highboy-dresser/) with the quieter surfaces on my [cherry Shaker pencil-post bed](/gallery/four-poster-bed/). For a third comparison at 1:12, follow the narrow strips of mahogany around the openings in the [Hepplewhite shield-back chair](/gallery/hepplewhite-shield-back-chair/). If you would like to discuss the wood for a specific piece, you can [start a commission inquiry](/commissions/).
 
 ## Final Thoughts on Wood Selection
 
